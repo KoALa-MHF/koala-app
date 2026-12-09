@@ -78,6 +78,9 @@ export class SamlConfig {
   @IsOptional()
   public readonly authnContext: string;
 
+  @IsBoolean()
+  public readonly disableRequestedAuthnContext: boolean = false;
+
   @IsString()
   @IsOptional()
   public readonly authnRequestBinding: string;
