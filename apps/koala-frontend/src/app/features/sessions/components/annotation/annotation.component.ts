@@ -61,6 +61,8 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
   @Input() disableComments = false;
   // only the annotation owner is allowed to record and delete audio comments
   @Input() enableAudioCommentEdit = false;
+  // when enabled, hidden markers do not reserve a row: the remaining rows move together
+  @Input() collapseHiddenMarkers = false;
 
   @Output() deleteAnnotations = new EventEmitter<Marker>();
   @Output() annotationTextCommentCreate = new EventEmitter<CreateAnnotationTextComment>();
@@ -146,7 +148,10 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
     const notificationRow = svgC.selectAll('g').data(this.markers);
     const line = svgC.selectAll('line.marker').data(this.markers);
 
-    text.style('visibility', (m: Marker) => (m.visible ? 'visible' : 'hidden'));
+    text
+      .style('visibility', (m: Marker) => (m.visible ? 'visible' : 'hidden'))
+      .attr('visibility', (m: Marker) => (m.visible ? 'visible' : 'hidden'))
+      .attr('y', (m: Marker) => this.getPositionY(this.getRowIndex(m)) - 10);
     text.enter().each((m: Marker, i: number, elements: any) => {
       this.drawLineText(m, elements[i], i);
     });
@@ -160,7 +165,11 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
       .enter()
       .append('g')
       .attr('id', (m: Marker) => `row_${m.id}_notifications`);
-    line.style('visibility', (m: Marker) => (m.visible ? 'visible' : 'hidden'));
+    line
+      .style('visibility', (m: Marker) => (m.visible ? 'visible' : 'hidden'))
+      .attr('x2', this.getContainerWidth())
+      .attr('y1', (m: Marker) => this.getPositionY(this.getRowIndex(m)))
+      .attr('y2', (m: Marker) => this.getPositionY(this.getRowIndex(m)));
     line
       .enter()
       .append('line')
@@ -169,13 +178,13 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
       .attr('stroke-width', 1)
       .attr('x1', 1)
       .attr('x2', this.getContainerWidth())
-      .attr('y1', (m: Marker, index: number) => this.getPositionY(index))
-      .attr('y2', (m: Marker, index: number) => this.getPositionY(index))
+      .attr('y1', (m: Marker) => this.getPositionY(this.getRowIndex(m)))
+      .attr('y2', (m: Marker) => this.getPositionY(this.getRowIndex(m)))
       .attr('visibility', (m: Marker) => (m.visible ? 'visible' : 'hidden'));
   }
 
   private drawLineText(m: Marker, element: any, index: number) {
-    const height = this.getPositionY(index);
+    const height = this.getPositionY(this.getRowIndex(m));
     element = d3
       .select(element)
       .append('svg:foreignObject')
@@ -198,14 +207,17 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
   }
 
   private drawAnnotationsForAllRows() {
-    let i = 0;
     this.annotationData?.forEach((_, row) => {
-      this.drawAnnotations(row, i, this.markers[i]);
+      const marker = this.markers.find((m) => m.id == row);
+      if (!marker) {
+        return;
+      }
+      const index = this.getRowIndex(marker);
+      this.drawAnnotations(row, index, marker);
 
       if (!this.disableComments) {
-        this.drawNotifications(row, i, this.markers[i]);
+        this.drawNotifications(row, index, marker);
       }
-      i++;
     });
   }
 
@@ -350,7 +362,7 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
     line.attr('x1', time);
     line.attr('x2', time);
     line.attr('y1', this.getPositionY(0) - 100);
-    line.attr('y2', this.getPositionY(this.markers.length));
+    line.attr('y2', this.getPositionY(this.rowMarkers.length));
 
     line
       .enter()
@@ -382,9 +394,22 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
     return w / this.totalTime;
   }
 
+  /** Markers that occupy a row in the layout. */
+  get rowMarkers(): Marker[] {
+    return this.collapseHiddenMarkers ? this.markers.filter((m) => m.visible) : this.markers;
+  }
+
+  /** Row of the marker in the layout. Hidden markers in collapsed mode get row 0 (they are not displayed). */
+  private getRowIndex(m: Marker): number {
+    return Math.max(
+      this.rowMarkers.findIndex((r) => r.id == m.id),
+      0
+    );
+  }
+
   private getPositionY(id: number) {
     const h = this.getContainerHeight() - 10;
-    const r = h / this.markers.length;
+    const r = h / Math.max(this.rowMarkers.length, 1);
     return r * id + r / 2;
   }
 
@@ -448,13 +473,13 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
     if (container) {
       return container.getBoundingClientRect().height;
     }
-    return this.markers.length * 65;
+    return this.rowMarkers.length * 65;
   }
 
   private setContainerHeight() {
     const container = document.getElementById(this.d3Container + this.d3ContainerID);
     if (container) {
-      container.style.height = this.markers.length * 65 + 'px';
+      container.style.height = this.rowMarkers.length * 65 + 'px';
     }
   }
 
