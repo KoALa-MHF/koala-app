@@ -33,6 +33,7 @@
         [currentTime]="currentAudioTime"
         [d3ContainerID]="userSession.id"
         [displayMode]="true"
+        [collapseHiddenMarkers]="true"
         [enableAnnotationDelete]="false"
         [disableComments]="userSession.owner?.id === session.owner?.id"
         [enableAudioCommentEdit]="userSession.owner?.id === userID.toString()"
