@@ -40,6 +40,11 @@
   margin-right: 0px;
 }
 
+.user-session {
+  display: flex;
+  margin-bottom: 6px;
+}
+
 .session-name {
   font: bold;
   flex: 0;
@@ -48,11 +53,23 @@
   writing-mode: vertical-lr;
   transform: rotate(180deg);
   padding-left: 10px;
-  margin-bottom: 10px;
+  position: relative;
+}
+
+/* The name is taken out of the flow so that a long name does not stretch the
+   annotation rows of the user: it is cut to the height of the rows instead
+   (the full name is shown as tooltip). */
+.session-name span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 koala-app-annotation {
-  margin-bottom: 10px;
   flex: 20;
 }
 

@@ -7,18 +7,24 @@
     style="width: 44px; margin-left: 20px"
   >
     <foreignObject xmlns="http://www.w3.org/2000/svg" x="0" y="0" width="44" height="100%">
-      <div *ngFor="let marker of rowMarkers">
-        <button
-          pButton
-          style="margin-bottom: 12px; margin-top: 12px"
-          [ngStyle]="{
-            visibility: !displayMode && enableAnnotationDelete ? (marker.visible ? 'visible' : 'hidden') : 'hidden'
-          }"
-          class="p-button-text menu-button"
-          (click)="onMarkerAnnotationsDelete(marker)"
-          icon="pi pi-times-circle"
-          [disabled]="deactivateAnnotationDelete"
-        ></button>
+      <div style="position: relative; height: 100%">
+        <!-- each button is centered on the line of its marker -->
+        <div
+          *ngFor="let marker of rowMarkers; let i = index"
+          style="position: absolute; transform: translateY(-50%)"
+          [style.top.px]="getPositionY(i)"
+        >
+          <button
+            pButton
+            [ngStyle]="{
+              visibility: !displayMode && enableAnnotationDelete ? (marker.visible ? 'visible' : 'hidden') : 'hidden'
+            }"
+            class="p-button-text menu-button"
+            (click)="onMarkerAnnotationsDelete(marker)"
+            icon="pi pi-times-circle"
+            [disabled]="deactivateAnnotationDelete"
+          ></button>
+        </div>
       </div>
     </foreignObject>
   </svg>

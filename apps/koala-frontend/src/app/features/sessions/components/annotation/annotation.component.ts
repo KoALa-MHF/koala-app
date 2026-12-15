@@ -61,8 +61,6 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
   @Input() disableComments = false;
   // only the annotation owner is allowed to record and delete audio comments
   @Input() enableAudioCommentEdit = false;
-  // when enabled, hidden markers do not reserve a row: the remaining rows move together
-  @Input() collapseHiddenMarkers = false;
 
   @Output() deleteAnnotations = new EventEmitter<Marker>();
   @Output() annotationTextCommentCreate = new EventEmitter<CreateAnnotationTextComment>();
@@ -75,6 +73,20 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
   @ViewChild('annotationDetail') annotationDetail!: AnnotationDetailComponent;
 
   private sliderHeight = 2.5;
+  // height of a slider annotation with the maximum value (see getRectHeight)
+  private static readonly SLIDER_MAX_HEIGHT = 25;
+  // space above the line for the notification icon of an event annotation (drawn 15px above the circle center)
+  private static readonly ICON_SPACE = 17;
+  // space above a bar for its notification icon (drawn directly on top of the bar, see drawNotifications)
+  private static readonly BAR_ICON_SPACE = 12;
+  // space below the line taken by event annotations (circle radius)
+  private static readonly CIRCLE_SPACE = 5;
+  // gap between the annotations of two neighbouring rows
+  private static readonly ROW_GAP = 5;
+  // minimum distance between two lines, so the marker labels and delete buttons (in their own columns) do not overlap
+  private static readonly MIN_LINE_DISTANCE = 47;
+  // space below the last line for its marker label, which is drawn 10px above the line
+  private static readonly LABEL_SPACE_BELOW = 25;
   d3Container = 'd3-container-';
   d3Labels = 'd3-labels-';
   d3tooltip: any;
@@ -121,6 +133,11 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
   }
 
   ngAfterViewInit() {
+    // markers may already be set before the view exists (e.g. when the component is re-created),
+    // in that case ngOnChanges could not size the SVGs yet
+    if (this.markers.length > 0) {
+      this.setContainerHeight();
+    }
     this.drawTimeline();
   }
 
@@ -394,12 +411,12 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
     return w / this.totalTime;
   }
 
-  /** Markers that occupy a row in the layout. */
+  /** Markers that occupy a row in the layout: hidden markers do not reserve a row. */
   get rowMarkers(): Marker[] {
-    return this.collapseHiddenMarkers ? this.markers.filter((m) => m.visible) : this.markers;
+    return this.markers.filter((m) => m.visible);
   }
 
-  /** Row of the marker in the layout. Hidden markers in collapsed mode get row 0 (they are not displayed). */
+  /** Row of the marker in the layout. Hidden markers get row 0 (they are not displayed). */
   private getRowIndex(m: Marker): number {
     return Math.max(
       this.rowMarkers.findIndex((r) => r.id == m.id),
@@ -407,10 +424,46 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
     );
   }
 
-  private getPositionY(id: number) {
-    const h = this.getContainerHeight() - 10;
-    const r = h / Math.max(this.rowMarkers.length, 1);
-    return r * id + r / 2;
+  /**
+   * Y of the line of the given row; rows are stacked from the top. Two lines are only as far apart as the
+   * annotations between them need, but at least MIN_LINE_DISTANCE.
+   * A row index past the last row returns the total height.
+   */
+  getPositionY(id: number) {
+    const rows = this.rowMarkers;
+    let y = 0;
+    let below = 0;
+    for (let i = 0; i <= id && i < rows.length; i++) {
+      const space = this.getRowSpace(rows[i]);
+      y =
+        i == 0
+          ? space.above + AnnotationComponent.ROW_GAP
+          : y + Math.max(below + AnnotationComponent.ROW_GAP + space.above, AnnotationComponent.MIN_LINE_DISTANCE);
+      below = space.below;
+    }
+    if (id < rows.length) {
+      return y;
+    }
+    return rows.length > 0 ? y + Math.max(below, AnnotationComponent.LABEL_SPACE_BELOW) : 0;
+  }
+
+  /** Space a row needs above and below its line to show the largest annotation of the marker. */
+  private getRowSpace(m: Marker): { above: number; below: number } {
+    let up = 0;
+    let down = 0;
+    if (m.valueRangeTo && m.valueRangeTo > 0) {
+      const scale = AnnotationComponent.SLIDER_MAX_HEIGHT / m.valueRangeTo;
+      up = m.valueRangeTo * scale;
+      down = Math.max(-(m.valueRangeFrom ?? 0), 0) * scale;
+    }
+    return {
+      above: Math.max(up + AnnotationComponent.BAR_ICON_SPACE, AnnotationComponent.ICON_SPACE),
+      below: Math.max(down, AnnotationComponent.CIRCLE_SPACE),
+    };
+  }
+
+  private getLayoutHeight() {
+    return this.getPositionY(this.rowMarkers.length);
   }
 
   private getRectHeight(d: DataPoint, m: Marker) {
@@ -455,6 +508,7 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
     svgC.selectAll('line.marker').remove();
     svgC.selectAll('foreignobject').remove();
     svgL.selectAll('text').remove();
+    this.setContainerHeight();
     this.drawTimeline();
     this.drawLines();
     this.drawAnnotationsForAllRows();
@@ -468,18 +522,18 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
     return 1000;
   }
 
-  private getContainerHeight() {
-    const container = document.getElementById(this.d3Container + this.d3ContainerID);
-    if (container) {
-      return container.getBoundingClientRect().height;
-    }
-    return this.rowMarkers.length * 65;
-  }
-
   private setContainerHeight() {
-    const container = document.getElementById(this.d3Container + this.d3ContainerID);
-    if (container) {
-      container.style.height = this.rowMarkers.length * 65 + 'px';
+    const height = this.getLayoutHeight() + 'px';
+    // the side SVGs need an explicit height as well, otherwise they default to 150px and stretch the whole block
+    for (const id of [
+      this.d3Container + this.d3ContainerID,
+      this.d3Labels + this.d3ContainerID,
+      'd3-delete-' + this.d3ContainerID,
+    ]) {
+      const svg = document.getElementById(id);
+      if (svg) {
+        svg.style.height = height;
+      }
     }
   }
 
