@@ -25,6 +25,7 @@ export function createSamlConfig(config: SamlConfig): SamlOptions {
           config.authnContext,
         ]
       : undefined,
+    disableRequestedAuthnContext: config.disableRequestedAuthnContext,
     authnRequestBinding: config.authnRequestBinding,
     protocol: config.protocol,
   } as SamlOptions;

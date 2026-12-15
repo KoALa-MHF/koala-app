@@ -2,18 +2,7 @@ import { TypedConfigModule, fileLoader, selectConfig, dotenvLoader } from 'nest-
 import { Config, DatabaseConfig, MailConfig, SamlConfig, AuthConfig } from './config';
 import { plainToClass } from 'class-transformer';
 import { validateSync } from 'class-validator';
-
-const normalizeSamlConfig = (samlConfig) => {
-  if (samlConfig) {
-    samlConfig.wantAuthnResponseSigned =
-      samlConfig.wantAuthnResponseSigned === 'true' || samlConfig.wantAuthnResponseSigned === true;
-    samlConfig.wantAssertionsSigned =
-      samlConfig.wantAssertionsSigned === 'true' || samlConfig.wantAssertionsSigned === true;
-    samlConfig.identifierFormat = samlConfig.identifierFormat === 'null' ? null : samlConfig.identifierFormat;
-    samlConfig.acceptedClockSkewMs =
-      typeof samlConfig.acceptedClockSkewMs !== 'undefined' ? parseInt(samlConfig.acceptedClockSkewMs, 10) : undefined;
-  }
-};
+import { normalizeSamlConfig } from './normalize-saml-config';
 
 export const ConfigModule = TypedConfigModule.forRoot({
   schema: Config,
