@@ -22,9 +22,12 @@
     <div class="p-toolbar-group-end"></div>
   </p-toolbar>
   <div *ngFor="let userSession of session?.userSessions ">
-    <div style="display: flex" *ngIf="userSession.visible">
-      <p class="session-name">
-        {{userSession.owner?.displayName || userSession.owner?.email || userSession.owner?.id }}
+    <div class="user-session" *ngIf="userSession.visible">
+      <p
+        class="session-name"
+        [title]="userSession.owner?.displayName || userSession.owner?.email || userSession.owner?.id || ''"
+      >
+        <span>{{userSession.owner?.displayName || userSession.owner?.email || userSession.owner?.id }}</span>
       </p>
       <koala-app-annotation
         [annotationData]="userSessionAnnotationData.get(userSession.id)?.AnnotationData"

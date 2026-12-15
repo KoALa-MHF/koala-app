@@ -73,8 +73,27 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
   @ViewChild('annotationDetail') annotationDetail!: AnnotationDetailComponent;
 
   private sliderHeight = 2.5;
+  // height of a slider annotation with the maximum value
+  private static readonly SLIDER_MAX_HEIGHT = 25;
+  // space above the line for the notification icon of an event annotation (drawn 15px above the circle center)
+  private static readonly CIRCLE_ICON_SPACE = 17;
+  // space above a bar for its notification icon (drawn directly on top of the bar, see drawNotifications)
+  private static readonly BAR_ICON_SPACE = 12;
+  // space below the line taken by event annotations (circle radius)
+  private static readonly CIRCLE_SPACE = 5;
+  // gap between the annotations of two neighbouring rows
+  private static readonly ROW_GAP = 5;
+  // minimum distance between two lines, so the marker labels and delete buttons (in their own columns) do not overlap
+  private static readonly MIN_LINE_DISTANCE = 47;
+  // space below the last line for its marker label, which is drawn 10px above the line
+  private static readonly LABEL_SPACE_BELOW = 25;
   d3Container = 'd3-container-';
   d3Labels = 'd3-labels-';
+  d3Delete = 'd3-delete-';
+
+  // visible markers with the y of their line, stacked from the top; hidden markers do not reserve a row
+  rows: { marker: Marker; y: number }[] = [];
+  private layoutHeight = 0;
   d3tooltip: any;
 
   @ViewChild('annotationDetailOverlay') annotationDetailOverlay?: OverlayPanel;
@@ -96,6 +115,7 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
   ngOnChanges(changes: SimpleChanges) {
     if (changes) {
       if (changes['markers']) {
+        this.updateLayout();
         if (this.markers.length == 0) {
           return;
         }
@@ -119,6 +139,9 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
   }
 
   ngAfterViewInit() {
+    // markers may already be set before the view exists (e.g. when the component is re-created),
+    // in that case ngOnChanges could not size the SVGs yet
+    this.setContainerHeight();
     this.drawTimeline();
   }
 
@@ -146,7 +169,9 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
     const notificationRow = svgC.selectAll('g').data(this.markers);
     const line = svgC.selectAll('line.marker').data(this.markers);
 
-    text.style('visibility', (m: Marker) => (m.visible ? 'visible' : 'hidden'));
+    text
+      .style('visibility', (m: Marker) => (m.visible ? 'visible' : 'hidden'))
+      .attr('y', (m: Marker) => this.getLineY(m) - 10);
     text.enter().each((m: Marker, i: number, elements: any) => {
       this.drawLineText(m, elements[i], i);
     });
@@ -160,7 +185,11 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
       .enter()
       .append('g')
       .attr('id', (m: Marker) => `row_${m.id}_notifications`);
-    line.style('visibility', (m: Marker) => (m.visible ? 'visible' : 'hidden'));
+    line
+      .style('visibility', (m: Marker) => (m.visible ? 'visible' : 'hidden'))
+      .attr('x2', this.getContainerWidth())
+      .attr('y1', (m: Marker) => this.getLineY(m))
+      .attr('y2', (m: Marker) => this.getLineY(m));
     line
       .enter()
       .append('line')
@@ -169,13 +198,13 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
       .attr('stroke-width', 1)
       .attr('x1', 1)
       .attr('x2', this.getContainerWidth())
-      .attr('y1', (m: Marker, index: number) => this.getPositionY(index))
-      .attr('y2', (m: Marker, index: number) => this.getPositionY(index))
+      .attr('y1', (m: Marker) => this.getLineY(m))
+      .attr('y2', (m: Marker) => this.getLineY(m))
       .attr('visibility', (m: Marker) => (m.visible ? 'visible' : 'hidden'));
   }
 
   private drawLineText(m: Marker, element: any, index: number) {
-    const height = this.getPositionY(index);
+    const height = this.getLineY(m);
     element = d3
       .select(element)
       .append('svg:foreignObject')
@@ -198,21 +227,23 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
   }
 
   private drawAnnotationsForAllRows() {
-    let i = 0;
     this.annotationData?.forEach((_, row) => {
-      this.drawAnnotations(row, i, this.markers[i]);
+      const marker = this.markers.find((m) => m.id == row);
+      if (!marker) {
+        return;
+      }
+      this.drawAnnotations(row, marker);
 
       if (!this.disableComments) {
-        this.drawNotifications(row, i, this.markers[i]);
+        this.drawNotifications(row, marker);
       }
-      i++;
     });
   }
 
-  private drawAnnotations(row: number, index: number, m: Marker) {
+  private drawAnnotations(row: number, m: Marker) {
     const svg = d3.select(`svg#${this.d3Container}${this.d3ContainerID}`);
     const trans = svg.transition().duration(50);
-    const posY = this.getPositionY(index);
+    const posY = this.getLineY(m);
     const rowElem = svg.select('g#row_' + row);
 
     const mouseover = (d: DataPoint, ev: any) => {
@@ -278,9 +309,9 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
     rowElem.raise();
   }
 
-  private drawNotifications(row: number, index: number, m: Marker) {
+  private drawNotifications(row: number, m: Marker) {
     const svg = d3.select(`svg#${this.d3Container}${this.d3ContainerID}`);
-    const posY = this.getPositionY(index);
+    const posY = this.getLineY(m);
     const rowElem = svg.select(`g#row_${row}_notifications`);
     const getIcon = function (d: DataPoint) {
       if (d.comments && d.comments!.length > 0) {
@@ -349,8 +380,8 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
 
     line.attr('x1', time);
     line.attr('x2', time);
-    line.attr('y1', this.getPositionY(0) - 100);
-    line.attr('y2', this.getPositionY(this.markers.length));
+    line.attr('y1', 0);
+    line.attr('y2', this.layoutHeight);
 
     line
       .enter()
@@ -382,10 +413,44 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
     return w / this.totalTime;
   }
 
-  private getPositionY(id: number) {
-    const h = this.getContainerHeight() - 10;
-    const r = h / this.markers.length;
-    return r * id + r / 2;
+  /**
+   * Stacks the visible markers from the top. Two lines are only as far apart as the annotations between them
+   * need, but at least MIN_LINE_DISTANCE.
+   */
+  private updateLayout() {
+    this.rows = [];
+    let y = 0;
+    let below = 0;
+    for (const marker of this.markers.filter((m) => m.visible)) {
+      const space = this.getRowSpace(marker);
+      y =
+        this.rows.length == 0
+          ? space.above + AnnotationComponent.ROW_GAP
+          : y + Math.max(below + AnnotationComponent.ROW_GAP + space.above, AnnotationComponent.MIN_LINE_DISTANCE);
+      this.rows.push({ marker, y });
+      below = space.below;
+    }
+    this.layoutHeight = this.rows.length > 0 ? y + Math.max(below, AnnotationComponent.LABEL_SPACE_BELOW) : 0;
+  }
+
+  /** Space a row needs above and below its line to show the largest annotation of the marker. */
+  private getRowSpace(m: Marker): { above: number; below: number } {
+    let up = 0;
+    let down = 0;
+    if (m.valueRangeTo && m.valueRangeTo > 0) {
+      const scale = AnnotationComponent.SLIDER_MAX_HEIGHT / m.valueRangeTo;
+      up = m.valueRangeTo * scale;
+      down = Math.max(-(m.valueRangeFrom ?? 0), 0) * scale;
+    }
+    return {
+      above: Math.max(up + AnnotationComponent.BAR_ICON_SPACE, AnnotationComponent.CIRCLE_ICON_SPACE),
+      below: Math.max(down, AnnotationComponent.CIRCLE_SPACE),
+    };
+  }
+
+  /** Y of the line of the marker. Hidden markers get the first line (they are not displayed). */
+  private getLineY(m: Marker): number {
+    return (this.rows.find((r) => r.marker.id == m.id) ?? this.rows[0])?.y ?? 0;
   }
 
   private getRectHeight(d: DataPoint, m: Marker) {
@@ -393,7 +458,7 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
       return 4;
     }
     if (m.valueRangeTo) {
-      this.sliderHeight = 25 / m.valueRangeTo;
+      this.sliderHeight = AnnotationComponent.SLIDER_MAX_HEIGHT / m.valueRangeTo;
     }
     return Math.abs(d.strength) * this.sliderHeight;
   }
@@ -406,7 +471,7 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
       return posY;
     }
     if (m.valueRangeTo) {
-      this.sliderHeight = 25 / m.valueRangeTo;
+      this.sliderHeight = AnnotationComponent.SLIDER_MAX_HEIGHT / m.valueRangeTo;
     }
     return posY + d.strength * this.sliderHeight * -1;
   }
@@ -430,6 +495,7 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
     svgC.selectAll('line.marker').remove();
     svgC.selectAll('foreignobject').remove();
     svgL.selectAll('text').remove();
+    this.setContainerHeight();
     this.drawTimeline();
     this.drawLines();
     this.drawAnnotationsForAllRows();
@@ -443,18 +509,18 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
     return 1000;
   }
 
-  private getContainerHeight() {
-    const container = document.getElementById(this.d3Container + this.d3ContainerID);
-    if (container) {
-      return container.getBoundingClientRect().height;
-    }
-    return this.markers.length * 65;
-  }
-
   private setContainerHeight() {
-    const container = document.getElementById(this.d3Container + this.d3ContainerID);
-    if (container) {
-      container.style.height = this.markers.length * 65 + 'px';
+    const height = this.layoutHeight + 'px';
+    // the side SVGs need an explicit height as well, otherwise they default to 150px and stretch the whole block
+    for (const id of [
+      this.d3Container + this.d3ContainerID,
+      this.d3Labels + this.d3ContainerID,
+      this.d3Delete + this.d3ContainerID,
+    ]) {
+      const svg = document.getElementById(id);
+      if (svg) {
+        svg.style.height = height;
+      }
     }
   }
 
