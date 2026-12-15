@@ -1,26 +1,19 @@
 <div style="display: flex">
-  <svg [id]="'d3-labels-' + d3ContainerID" style="width: 30px; margin-top: 0px"></svg>
-  <svg (window:resize)="onResize()" [id]="'d3-container-' + d3ContainerID" style="width: 100%"></svg>
+  <svg [id]="d3Labels + d3ContainerID" style="width: 30px; margin-top: 0px"></svg>
+  <svg (window:resize)="onResize()" [id]="d3Container + d3ContainerID" style="width: 100%"></svg>
   <svg
     [ngStyle]="{ visibility: !displayMode && enableAnnotationDelete ? 'visible' : 'hidden' }"
-    [id]="'d3-delete-' + d3ContainerID"
+    [id]="d3Delete + d3ContainerID"
     style="width: 44px; margin-left: 20px"
   >
     <foreignObject xmlns="http://www.w3.org/2000/svg" x="0" y="0" width="44" height="100%">
       <div style="position: relative; height: 100%">
         <!-- each button is centered on the line of its marker -->
-        <div
-          *ngFor="let marker of rowMarkers; let i = index"
-          style="position: absolute; transform: translateY(-50%)"
-          [style.top.px]="getPositionY(i)"
-        >
+        <div *ngFor="let row of rows" style="position: absolute; transform: translateY(-50%)" [style.top.px]="row.y">
           <button
             pButton
-            [ngStyle]="{
-              visibility: !displayMode && enableAnnotationDelete ? (marker.visible ? 'visible' : 'hidden') : 'hidden'
-            }"
             class="p-button-text menu-button"
-            (click)="onMarkerAnnotationsDelete(marker)"
+            (click)="onMarkerAnnotationsDelete(row.marker)"
             icon="pi pi-times-circle"
             [disabled]="deactivateAnnotationDelete"
           ></button>
@@ -28,7 +21,7 @@
       </div>
     </foreignObject>
   </svg>
-  <div [id]="'d3-container-' + d3ContainerID" class="tooltip-container"></div>
+  <div [id]="d3Container + d3ContainerID" class="tooltip-container"></div>
 </div>
 
 <p-overlayPanel

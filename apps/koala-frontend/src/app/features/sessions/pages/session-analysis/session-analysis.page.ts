@@ -320,12 +320,10 @@ export class SessionAnalysisPage implements OnInit, OnDestroy {
     this.markers = this.markers.map((marker) => {
       return { ...marker, visible: event.checked };
     });
-    this.applyTempFixForMarkerDrawingIssue();
   }
 
   onMarkerDisplayChange(value: boolean, marker: Marker) {
     this.markers = this.markers.map((m) => (m.id == marker.id ? { ...m, visible: value } : m));
-    this.applyTempFixForMarkerDrawingIssue();
   }
 
   isAllCheckBoxSelected(values: Array<{ visible?: boolean }>): boolean {
@@ -334,22 +332,6 @@ export class SessionAnalysisPage implements OnInit, OnDestroy {
       count += value.visible ? 1 : 0;
     });
     return count == values.length;
-  }
-
-  applyTempFixForMarkerDrawingIssue() {
-    // TODO: Temp bugfix for drawing issue -> remove when fixed
-    if (this.session.userSessions) {
-      this.session.userSessions = this.session.userSessions.map((u) => {
-        return { ...u, visible: !u.visible };
-      });
-      this.appRef.tick();
-
-      this.session.userSessions = this.session.userSessions.map((u) => {
-        return { ...u, visible: !u.visible };
-      });
-      this.appRef.tick();
-      window.dispatchEvent(new Event('resize'));
-    }
   }
 
   onMediaEvent(evt: MediaEvent) {
