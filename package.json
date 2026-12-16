@@ -47,7 +47,7 @@
     "angular-mixed-cdk-drag-drop": "^2.1.0",
     "angularx-qrcode": "^16.0.0",
     "apollo-angular": "^5.0.0",
-    "better-sqlite3": "^8.4.0",
+    "better-sqlite3": "^12.11.1",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.13.2",
     "d3": "^7.8.2",
@@ -75,7 +75,7 @@
     "reflect-metadata": "^0.1.13",
     "rxjs": "^7.8.1",
     "tslib": "^2.5.3",
-    "typeorm": "^0.3.17",
+    "typeorm": "^0.3.31",
     "wavesurfer.js": "^7.3.2",
     "zone.js": "~0.13.1"
   },
@@ -108,7 +108,7 @@
     "@types/fs-extra": "^11.0.1",
     "@types/jest": "29.5.3",
     "@types/maildev": "^0.0.4",
-    "@types/node": "18.7.1",
+    "@types/node": "24.1.0",
     "@types/nodemailer": "^6.4.8",
     "@types/passport-jwt": "^3.0.8",
     "@types/supertest": "^2.0.12",
@@ -138,5 +138,16 @@
     "*.{js,json,css,scss,md,ts,html}": [
       "nx format --uncommitted"
     ]
+  },
+  "allowScripts": {
+    "better-sqlite3": true,
+    "esbuild": true,
+    "cypress": true,
+    "@parcel/watcher": false,
+    "nice-napi": true,
+    "fsevents": true,
+    "nx": true,
+    "@apollo/protobufjs": true,
+    "@nestjs/core": false
   }
 }
