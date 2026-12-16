@@ -46,5 +46,10 @@
   },
   "engines": {
     "node": ">=16.14"
+  },
+  "allowScripts": {
+    "fsevents": true,
+    "core-js": false,
+    "core-js-pure": false
   }
 }
