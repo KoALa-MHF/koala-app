@@ -51,3 +51,36 @@ To update the test snapshots, when the test data has changed:
 nx serve api
 npm run codegen
 ```
+
+## Frontend Configuration
+
+The frontend image is the same for every installation. At startup the production build derives all URLs from the
+current origin, assuming the reverse proxy serves the frontend under `/app`, the API under `/api` and GraphQL under
+`/graphql` on the same domain:
+
+| Setting               | Default                            |
+| --------------------- | ---------------------------------- |
+| `baseUrl`             | `<origin>/app`                     |
+| `graphqlBaseUrl`      | `<origin>`                         |
+| `wsBaseUrl`           | `<origin>` with `ws(s)://`         |
+| `samlUrl`             | `<origin>/api/auth/sso/saml/login` |
+| `apiUrl`              | `<origin>/api`                     |
+| `showSAMLLoginOption` | `false`                            |
+| `samlUrlOption`       | `''`                               |
+
+To override any of these values, mount a `config.json` into the frontend container next to `index.html`:
+
+```json
+{
+  "showSAMLLoginOption": true,
+  "samlUrlOption": "https://koala.example.org/api/auth/sso/saml/option/login"
+}
+```
+
+```yaml
+frontend:
+  volumes:
+    - ./config.json:/usr/share/nginx/html/config.json:ro
+```
+
+Development builds (`nx serve`) use the values from `apps/koala-frontend/src/environments/environment.ts` instead.
