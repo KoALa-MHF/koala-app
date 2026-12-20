@@ -46,7 +46,7 @@
     "SESSION_SETTINGS_BTN": "Préferences",
     "SESSION_ANALYSIS_SETTINGS_BTN": "Avis",
     "MY_SESSIONS_NAV_BTN": "Mes séances",
-    "MARKERS_OVERVIEW_NAV_BTN": "marqueurs",
+    "MARKERS_OVERVIEW_NAV_BTN": "Marqueurs",
     "ANALYSIS_NAV_BTN": "Évaluation",
     "INFO_NAV_BTN": "Informations sur la séance",
     "SESSION_NOT_YET_STARTED_INFO": "La séance n'a pas encore commencé",
@@ -86,7 +86,7 @@
       "OTHER_SESSIONS_TITLE": "Autres séances",
       "CLOSED_SESSIONS_TITLE": "Séances terminées",
       "TABLE_HEADER": {
-        "NAME_COL_LABEL": "Nom de famille",
+        "NAME_COL_LABEL": "Nom",
         "CREATION_DATE_COL_LABEL": "Date de création",
         "PARTICIPANTS_COL_LABEL": "Nombre de membres",
         "CHANGED_DATE_COL_LABEL": "Dernier accès",
@@ -130,7 +130,7 @@
         "PARTICIPANT_INVITATION": "Invitation"
       },
       "SESSION_SETTINGS": {
-        "SESSION_NAME_INPUT_LABEL": "Nom de famille",
+        "SESSION_NAME_INPUT_LABEL": "Nom",
         "SESSION_NAME_INPUT_EXPLANATION": "Veuillez donner un nom à la session.",
         "SESSION_DESCRIPTION_INPUT_LABEL": "Description",
         "SESSION_DESCRIPTION_INPUT_EXPLANATION": "Si nécessaire, ajoutez une description ou une tâche à la session.",
@@ -142,7 +142,7 @@
         "EDIT_ENABLED_LABEL": "édition",
         "PLAYER_ENABLED_LABEL": "Joueurs",
         "SAMPLE_SOLUTION_ENABLED_LABEL": "Exemple de solution",
-        "ANNOTATION_DELETE_LOCKED_LABEL": "Annotations Supprimer le verrouillage",
+        "ANNOTATION_DELETE_LOCKED_LABEL": "Empêcher la suppression des annotations",
         "ANALYSIS_ENABLED_LABEL": "Évaluation",
         "SAVE_BTN": "Sauvegarder",
         "CANCEL_BTN": "Annuler",
@@ -394,7 +394,7 @@
       "FILTER_CLEAR_BTN": "",
       "SEARCH_INPUT_PLACEHOLDER": "",
       "COLUMN_TITLE": {
-        "NAME": "Nom de famille",
+        "NAME": "Nom",
         "ABBREVIATION": "abréviation",
         "ICON": "Icône",
         "DESCRIPTION": "Description",

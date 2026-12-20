@@ -1,5 +1,3 @@
-@import '../../../../../../../node_modules/flag-icons/css/flag-icons.min.css';
-
 .toolbar-spacer {
   flex: 1 1 auto;
 }
@@ -9,8 +7,50 @@
 }
 
 .header-toolbar {
-  background-color: #ffffff;
-  opacity: 70%;
+  // only the background is translucent, text and icons keep full contrast
+  ::ng-deep .p-toolbar {
+    background-color: rgba(255, 255, 255, 0.78);
+    backdrop-filter: saturate(160%) blur(12px);
+    border: none;
+    border-bottom: 1px solid var(--koala-border);
+    border-radius: 0;
+    padding: 0.5rem 1.25rem;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  ::ng-deep .p-toolbar-group-end {
+    flex-shrink: 0;
+  }
+
+  // navigation in neutral colors, the brand color marks hover and focus
+  ::ng-deep .p-button.p-button-text {
+    color: var(--text-color);
+    font-weight: 500;
+    border-radius: 10px;
+
+    .p-button-icon {
+      color: var(--primary-color);
+    }
+
+    &:enabled:hover {
+      background: var(--koala-surface-muted);
+      color: var(--primary-700, #0f766e);
+    }
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .header-toolbar ::ng-deep {
+    .p-toolbar {
+      padding: 0.5rem 0.75rem;
+    }
+
+    .p-button {
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+  }
 }
 
 .language-menu-item {

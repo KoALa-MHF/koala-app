@@ -4,11 +4,52 @@ html,
 body {
   height: 100%;
 }
+
+// Design tokens of the app. Installations can override them for their own branding.
+:root {
+  --koala-ground: #f3f7f6;
+  --koala-surface: #ffffff;
+  --koala-surface-muted: #f6faf9;
+  --koala-border: #e2ebe9;
+  --koala-radius: 14px;
+  --koala-shadow: 0 1px 2px rgba(16, 40, 38, 0.04), 0 8px 24px rgba(16, 40, 38, 0.06);
+
+  // waveform (read by MediaControlService) and annotation lanes
+  --koala-wave-color: #8cccc2;
+  --koala-wave-progress-color: var(--primary-color);
+  --koala-wave-cursor-color: #0f766e;
+  --koala-lane-color: #d5e2df;
+}
+
 body {
   margin: 0;
-  font-family: Roboto, 'Helvetica Neue', sans-serif;
-  background: url('assets/bg_koala.png') no-repeat center fixed;
-  background-size: cover;
+  font-family: var(--font-family);
+  color: var(--text-color);
+  background: radial-gradient(1200px 500px at 50% -120px, rgba(20, 184, 166, 0.12), transparent 70%),
+    var(--koala-ground);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+// Label of an annotation lane, drawn by D3 inside a foreignObject (therefore global)
+.lane-label {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(16, 40, 38, 0.15);
+
+  .pi {
+    font-size: 12px;
+  }
 }
 
 @font-face {
@@ -37,4 +78,30 @@ body {
   opacity: 50%;
   display: inline-block;
   padding-left: 15px;
+}
+
+// Lighter PrimeNG surfaces: toolbars without their own box, accordion headers on white.
+// Prefixed with body because the PrimeNG theme is loaded after this file (see project.json).
+body {
+  .p-toolbar {
+    background: transparent;
+    border: none;
+    padding: 0.5rem 0;
+  }
+
+  .p-accordion .p-accordion-header .p-accordion-header-link {
+    background: var(--koala-surface);
+    border-color: var(--koala-border);
+    font-weight: 600;
+  }
+
+  .p-accordion .p-accordion-header:not(.p-disabled).p-highlight .p-accordion-header-link,
+  .p-accordion .p-accordion-header:not(.p-highlight):not(.p-disabled):hover .p-accordion-header-link {
+    background: var(--koala-surface-muted);
+    border-color: var(--koala-border);
+  }
+
+  .p-accordion .p-accordion-content {
+    border-color: var(--koala-border);
+  }
 }

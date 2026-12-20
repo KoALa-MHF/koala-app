@@ -46,7 +46,25 @@
 }
 
 @media (max-width: 768px) {
+  /* player and volume controls share one row above the waveform, which gets the full width */
+  .container {
+    flex-wrap: wrap;
+  }
+
+  .content-left,
+  .content-right {
+    height: auto;
+    order: 0;
+  }
+
+  .content-left {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+  }
+
   .content {
+    order: 1;
+    flex-basis: 100%;
     margin-right: 0;
   }
 }

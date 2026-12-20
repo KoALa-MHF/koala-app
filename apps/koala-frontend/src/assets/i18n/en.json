@@ -46,7 +46,7 @@
     "SESSION_SETTINGS_BTN": "Shared options",
     "SESSION_ANALYSIS_SETTINGS_BTN": "View",
     "MY_SESSIONS_NAV_BTN": "My sessions",
-    "MARKERS_OVERVIEW_NAV_BTN": "marker",
+    "MARKERS_OVERVIEW_NAV_BTN": "Markers",
     "ANALYSIS_NAV_BTN": "Evaluation",
     "INFO_NAV_BTN": "Session info",
     "SESSION_NOT_YET_STARTED_INFO": "The session has not started yet",
@@ -86,7 +86,7 @@
       "OTHER_SESSIONS_TITLE": "Other sessions",
       "CLOSED_SESSIONS_TITLE": "Completed sessions",
       "TABLE_HEADER": {
-        "NAME_COL_LABEL": "Surname",
+        "NAME_COL_LABEL": "Name",
         "CREATION_DATE_COL_LABEL": "Creation Date",
         "PARTICIPANTS_COL_LABEL": "Number of members",
         "CHANGED_DATE_COL_LABEL": "Last access",
@@ -130,7 +130,7 @@
         "PARTICIPANT_INVITATION": "Invitation"
       },
       "SESSION_SETTINGS": {
-        "SESSION_NAME_INPUT_LABEL": "Surname",
+        "SESSION_NAME_INPUT_LABEL": "Name",
         "SESSION_NAME_INPUT_EXPLANATION": "Please give the session a name.",
         "SESSION_DESCRIPTION_INPUT_LABEL": "Description",
         "SESSION_DESCRIPTION_INPUT_EXPLANATION": "If necessary, add a description or task to the session.",
@@ -142,7 +142,7 @@
         "EDIT_ENABLED_LABEL": "Editing",
         "PLAYER_ENABLED_LABEL": "Players",
         "SAMPLE_SOLUTION_ENABLED_LABEL": "Sample solution",
-        "ANNOTATION_DELETE_LOCKED_LABEL": "Prohibite Annotations deletions",
+        "ANNOTATION_DELETE_LOCKED_LABEL": "Prevent deletion of annotations",
         "ANALYSIS_ENABLED_LABEL": "See evaluation",
         "SAVE_BTN": "Save",
         "CANCEL_BTN": "Cancel",
@@ -394,7 +394,7 @@
       "FILTER_CLEAR_BTN": "",
       "SEARCH_INPUT_PLACEHOLDER": "",
       "COLUMN_TITLE": {
-        "NAME": "Surname",
+        "NAME": "Name",
         "ABBREVIATION": "Abbreviation",
         "ICON": "Icon",
         "DESCRIPTION": "Description",

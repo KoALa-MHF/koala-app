@@ -5,3 +5,13 @@
   width: 150px;
   text-align: center;
 }
+
+.media-player {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.play-button {
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
+}

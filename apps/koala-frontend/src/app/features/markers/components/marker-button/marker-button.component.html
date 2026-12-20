@@ -12,21 +12,21 @@
   *ngIf="(marker.type === MarkerType.Event || marker.type === MarkerType.Range) && marker.visible === true"
 >
   <koala-marker-icon [iconCode]="marker.icon" [style.color]="marker.contentColor"></koala-marker-icon>
-  <span [style.color]="marker.contentColor" [style.margin-left]="marker.icon && marker.abbreviation ? '10px' : '0px'">{{
-    active && enabled ? 'STOP' : marker.abbreviation
-  }}</span>
+  <span [style.color]="marker.contentColor">{{ active && enabled ? 'STOP' : marker.abbreviation }}</span>
 </button>
 
 <div
   *ngIf="marker.type === MarkerType.Slider && marker.visible === true"
-  [style.background-color]="enabled ? marker.color : '#0000001f'"
+  [style.background-color]="marker.color"
   [class.marker-button-slider]="marker.type === MarkerType.Slider"
+  [class.slider-marker-disabled]="!enabled"
   class="marker-button slider-marker"
 >
   <div style="width: 100%">
     <p-slider
       [disabled]="!enabled"
       [(ngModel)]="sliderValue"
+      (onChange)="onSliderChange()"
       (onSlideEnd)="onSlideEnd()"
       [styleClass]="marker.contentColor === '#000000' ? 'black-slider' : 'white-slider'"
       [min]="marker.valueRangeFrom!"
