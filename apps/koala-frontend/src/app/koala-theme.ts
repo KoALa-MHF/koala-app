@@ -1,5 +1,5 @@
-import { definePreset } from '@primeng/themes';
-import Material from '@primeng/themes/material';
+import { definePreset } from '@primeuix/themes';
+import Material from '@primeuix/themes/material';
 
 // Material preset with the indigo palette of the former mdc-light-indigo theme,
 // so that the primary color of the app stays the same.

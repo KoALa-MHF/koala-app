@@ -177,7 +177,7 @@ export class MediaControlService {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onloadend = function () {
-        const buff = this.result as ArrayBufferLike;
+        const buff = this.result as ArrayBuffer;
         const mp3tag = new MP3Tag(buff);
         mp3tag.read();
         if (mp3tag.error !== '') {

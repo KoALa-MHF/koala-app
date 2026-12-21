@@ -4,6 +4,7 @@
   "projectType": "application",
   "sourceRoot": "apps/koala-frontend/src",
   "prefix": "koala",
+  "tags": [],
   "targets": {
     "build": {
       "executor": "@angular-devkit/build-angular:browser",
@@ -78,7 +79,8 @@
       "defaultConfiguration": "development",
       "options": {
         "proxyConfig": "apps/koala-frontend/proxy.conf.json"
-      }
+      },
+      "continuous": true
     },
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",
@@ -96,9 +98,9 @@
       ],
       "options": {
         "jestConfig": "apps/koala-frontend/jest.config.ts",
-        "passWithNoTests": true
+        "passWithNoTests": true,
+        "tsConfig": "apps/koala-frontend/tsconfig.spec.json"
       }
     }
-  },
-  "tags": []
+  }
 }
