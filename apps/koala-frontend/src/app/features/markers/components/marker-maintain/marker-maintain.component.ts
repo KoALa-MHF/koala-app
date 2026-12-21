@@ -11,6 +11,7 @@ import { ColorPicker } from 'primeng/colorpicker';
   styleUrls: [
     './marker-maintain.component.scss',
   ],
+  standalone: false,
 })
 export class MarkerMaintainComponent {
   @Input() markerDataForm!: FormGroup;

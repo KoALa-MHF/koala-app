@@ -9,6 +9,7 @@ import { AuthService } from '../../services/auth.service';
   styleUrls: [
     './login.page.scss',
   ],
+  standalone: false,
 })
 export class LoginPage implements OnInit {
   isAuthenticated$ = this.authService.isAuthenticated$;

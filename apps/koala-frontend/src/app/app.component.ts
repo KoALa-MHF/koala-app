@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { PrimeNGConfig } from 'primeng/api';
 import { LANGUAGE_CODE } from './core/components/header/header.component';
 
 const DEFAULT_LANGUAGE = LANGUAGE_CODE.GERMAN;
@@ -12,14 +11,14 @@ const LANGUAGE_LOCAL_STORAGE_KEY = 'language';
   styleUrls: [
     './app.component.scss',
   ],
+  standalone: false,
 })
 export class AppComponent implements OnInit {
   showUserProfileDialog = false;
 
-  constructor(private primengConfig: PrimeNGConfig, private readonly translateService: TranslateService) {}
+  constructor(private readonly translateService: TranslateService) {}
 
   ngOnInit() {
-    this.primengConfig.ripple = true;
     this.initTranslateService();
   }
 

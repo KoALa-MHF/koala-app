@@ -11,6 +11,7 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: [
     './session-qrcode.component.scss',
   ],
+  standalone: false,
 })
 export class SessionQrcodeComponent implements OnChanges {
   @Input() session?: Session;

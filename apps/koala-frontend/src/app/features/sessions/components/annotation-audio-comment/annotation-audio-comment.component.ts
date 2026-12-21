@@ -16,6 +16,7 @@ export interface AnnotationAudioComment {
   styleUrls: [
     './annotation-audio-comment.component.css',
   ],
+  standalone: false,
 })
 export class AnnotationAudioCommentComponent implements OnDestroy {
   @Input() annotationId = 0;

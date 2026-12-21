@@ -1,42 +1,48 @@
 <div class="session-container">
-  <p-tabView [scrollable]="true" [(activeIndex)]="activeTabViewIndex">
-    <p-tabPanel header="{{ 'SESSION.MAINTAIN.TABS.SETTINGS' | translate }}">
-      <koala-session-data
-        [basicDataForm]="basicDataFormGroup"
-        [sessionDatesForm]="datesFormGroup"
-        [sessionDetailsForm]="detailsFormGroup"
-      ></koala-session-data>
-    </p-tabPanel>
-    <p-tabPanel
-      *ngIf="!isLiveSession"
-      data-cy="session-maintain-audio-tab"
-      header="{{ 'SESSION.MAINTAIN.TABS.AUDIO' | translate }}"
-    >
-      <koala-session-media
-        [mediaForm]="mediaFormGroup"
-        [media]="session?.media"
-        (fileUpload)="onFileUpload($event)"
-        (deleteMediaEvent)="onDeleteMedia()"
-      ></koala-session-media>
-    </p-tabPanel>
-    <p-tabPanel header="{{ 'SESSION.MAINTAIN.TABS.MARKER' | translate }}">
-      <koala-session-marker-data
-        [markerDataForm]="maintainMarkerForm"
-        [previewMarker]="markerPreviewData"
-        [markers]="markers"
-        (resetMarkerData)="onResetMarkerData()"
-        (markerAdd)="onAddMarker()"
-        (multiMarkerAdd)="onAddExistingMarkers($event)"
-        (markerSortChange)="onMarkerSortChange($event)"
-      ></koala-session-marker-data>
-    </p-tabPanel>
-    <p-tabPanel header="{{ 'SESSION.MAINTAIN.TABS.PARTICIPANTS' | translate }}">
-      <koala-session-participants
-        [participants]="participants"
-        (participantRemove)="onParticipantRemove($event)"
-        (participantAdd)="onParticipantAdd($event)"
-        (invite)="onParticipantsInvite($event)"
-      ></koala-session-participants>
-    </p-tabPanel>
-  </p-tabView>
+  <p-tabs [(value)]="activeTab" [scrollable]="true">
+    <p-tablist>
+      <p-tab value="settings">{{ 'SESSION.MAINTAIN.TABS.SETTINGS' | translate }}</p-tab>
+      <p-tab *ngIf="!isLiveSession" value="audio" data-cy="session-maintain-audio-tab"
+        >{{ 'SESSION.MAINTAIN.TABS.AUDIO' | translate }}</p-tab
+      >
+      <p-tab value="marker">{{ 'SESSION.MAINTAIN.TABS.MARKER' | translate }}</p-tab>
+      <p-tab value="participants">{{ 'SESSION.MAINTAIN.TABS.PARTICIPANTS' | translate }}</p-tab>
+    </p-tablist>
+    <p-tabpanels>
+      <p-tabpanel value="settings">
+        <koala-session-data
+          [basicDataForm]="basicDataFormGroup"
+          [sessionDatesForm]="datesFormGroup"
+          [sessionDetailsForm]="detailsFormGroup"
+        ></koala-session-data>
+      </p-tabpanel>
+      <p-tabpanel *ngIf="!isLiveSession" value="audio">
+        <koala-session-media
+          [mediaForm]="mediaFormGroup"
+          [media]="session?.media"
+          (fileUpload)="onFileUpload($event)"
+          (deleteMediaEvent)="onDeleteMedia()"
+        ></koala-session-media>
+      </p-tabpanel>
+      <p-tabpanel value="marker">
+        <koala-session-marker-data
+          [markerDataForm]="maintainMarkerForm"
+          [previewMarker]="markerPreviewData"
+          [markers]="markers"
+          (resetMarkerData)="onResetMarkerData()"
+          (markerAdd)="onAddMarker()"
+          (multiMarkerAdd)="onAddExistingMarkers($event)"
+          (markerSortChange)="onMarkerSortChange($event)"
+        ></koala-session-marker-data>
+      </p-tabpanel>
+      <p-tabpanel value="participants">
+        <koala-session-participants
+          [participants]="participants"
+          (participantRemove)="onParticipantRemove($event)"
+          (participantAdd)="onParticipantAdd($event)"
+          (invite)="onParticipantsInvite($event)"
+        ></koala-session-participants>
+      </p-tabpanel>
+    </p-tabpanels>
+  </p-tabs>
 </div>

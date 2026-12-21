@@ -7,6 +7,7 @@ import { FormGroup } from '@angular/forms';
   styleUrls: [
     './session-marker-maintain.component.css',
   ],
+  standalone: false,
 })
 export class SessionMarkerMaintainComponent {
   @Input() markerDataForm!: FormGroup;

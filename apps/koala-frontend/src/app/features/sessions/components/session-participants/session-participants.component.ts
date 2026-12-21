@@ -8,6 +8,7 @@ import { UserSession } from '../../types/user-session.entity';
     './session-participants.component.scss',
     '../../session-common.scss',
   ],
+  standalone: false,
 })
 export class SessionParticipantsComponent {
   @Input() participants: UserSession[] = [];

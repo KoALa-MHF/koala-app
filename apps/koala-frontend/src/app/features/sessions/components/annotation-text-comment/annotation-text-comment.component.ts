@@ -11,6 +11,7 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: [
     './annotation-text-comment.component.css',
   ],
+  standalone: false,
 })
 export class AnnotationTextCommentComponent {
   @Input() set comment(value: Comment) {

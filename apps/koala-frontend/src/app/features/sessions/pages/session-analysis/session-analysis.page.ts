@@ -30,6 +30,7 @@ export interface AnnotationData {
   styleUrls: [
     './session-analysis.page.scss',
   ],
+  standalone: false,
 })
 export class SessionAnalysisPage implements OnInit, OnDestroy {
   apiUrl: string = environment.apiUrl;

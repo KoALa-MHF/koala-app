@@ -74,7 +74,7 @@
   margin-top: 8px;
 }
 
-:host ::ng-deep .p-sidebar-header {
+:host ::ng-deep .p-drawer-header {
   background-color: #246584;
 }
 
@@ -86,12 +86,12 @@
   margin-bottom: 10px;
 }
 
-:host ::ng-deep .p-checkbox .p-checkbox-box.p-highlight {
+:host ::ng-deep .p-checkbox-checked .p-checkbox-box {
   border-color: #226685;
   background: #226685;
 }
 
-:host ::ng-deep .p-checkbox:hover .p-checkbox-box.p-highlight:hover {
+:host ::ng-deep .p-checkbox-checked:hover .p-checkbox-box {
   border-color: #34738f;
   background: #34738f;
 }
@@ -103,11 +103,10 @@
   margin-bottom: 20px;
 }
 
-:host ::ng-deep .p-sidebar {
+:host ::ng-deep .p-drawer {
   background-color: #c0d7d4;
 }
 
-:host ::ng-deep .p-sidebar .p-sidebar-header .p-sidebar-close,
-:host ::ng-deep .p-sidebar .p-sidebar-header .p-sidebar-icon {
+:host ::ng-deep .p-drawer .p-drawer-header .p-drawer-close-button {
   color: #dee9ed;
 }

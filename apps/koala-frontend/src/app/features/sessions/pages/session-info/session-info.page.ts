@@ -11,6 +11,7 @@ import { MarkerService } from '../../../markers/services/marker.service';
   styleUrls: [
     './session-info.page.scss',
   ],
+  standalone: false,
 })
 export class SessionInfoPage implements OnInit {
   session: Session | null = null;

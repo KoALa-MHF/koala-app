@@ -1,5 +1,5 @@
 <p-toolbar class="header-toolbar">
-  <div class="p-toolbar-group-start">
+  <div class="toolbar-group">
     <span
       style="margin-left: 10px; margin-right: 10px"
       class="clickable"
@@ -30,7 +30,7 @@
     ></button>
   </div>
 
-  <div class="p-toolbar-group-center hidden-xs hidden-sm">
+  <div class="toolbar-group hidden-xs hidden-sm">
     <button
       pButton
       pRipple
@@ -66,7 +66,7 @@
     ></button>
   </div>
 
-  <div class="p-toolbar-group-end">
+  <div class="toolbar-group">
     <button
       pButton
       pRipple
@@ -129,8 +129,8 @@
       <span style="font-size: x-large" class="pi pi-user"></span>
     </button>
 
-    <p-overlayPanel #accountMenu>
-      <ng-template pTemplate>
+    <p-popover #accountMenu>
+      <ng-template pTemplate="content">
         <button
           *ngIf="isAuthenticated$ | async"
           pButton
@@ -144,15 +144,15 @@
           {{ 'AUTH.MENU_ACTION.LOGOUT' | translate }}
         </button>
       </ng-template>
-    </p-overlayPanel>
+    </p-popover>
 
     <button pButton pRipple class="p-button-rounded p-button-text" (click)="languageSelector.toggle($event)">
       <i class="fi fi-{{ language$ | async }}"></i>
       <i class="pi pi-angle-down"></i>
     </button>
 
-    <p-overlayPanel #languageSelector>
-      <ng-template pTemplate>
+    <p-popover #languageSelector>
+      <ng-template pTemplate="content">
         <div (click)="onLanguageSelected(LANGUAGE_CODE.GERMAN)" class="clickable language-menu-item">
           <i class="fi fi-de"></i>
           <span class="language-label">{{ 'LANGUAGE_SELECTION.LANG_GERMAN_LABEL' | translate }}</span>
@@ -166,7 +166,7 @@
           <span class="language-label">{{ 'LANGUAGE_SELECTION.LANG_FRENCH_LABEL' | translate }}</span>
         </div>
       </ng-template>
-    </p-overlayPanel>
+    </p-popover>
 
     <p-button
       *ngIf="isAuthenticated$ | async"
@@ -177,7 +177,7 @@
   </div>
 </p-toolbar>
 
-<p-sidebar [(visible)]="sidebarVisible">
+<p-drawer [(visible)]="sidebarVisible">
   <div style="display: flex; flex-direction: column; align-items: center">
     <button
       pButton
@@ -255,4 +255,4 @@
       (click)="onSessionAnalysisSettings(); sidebarVisible = false"
     ></button>
   </div>
-</p-sidebar>
+</p-drawer>

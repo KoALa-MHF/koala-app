@@ -13,6 +13,11 @@
   width: 100%;
 }
 
+/* the checkbox itself keeps its size, only its label text takes the remaining width */
+.form .checkbox-with-label > p-checkbox {
+  width: auto;
+}
+
 .form > * {
   padding-right: 30px;
 }

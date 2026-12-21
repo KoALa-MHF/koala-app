@@ -7,10 +7,10 @@
 
   <div [formGroup]="loginForm">
     <div style="display: flex; flex-direction: row">
-      <span class="p-float-label">
+      <p-floatlabel variant="on">
         <input id="login-session-code-input" type="text" pInputText formControlName="sessionCode" />
         <label for="login-session-code-input">{{ 'AUTH.LOGIN.SESSION_CODE_PLACEHOLDER' | translate }}</label>
-      </span>
+      </p-floatlabel>
       <button
         pButton
         pRipple

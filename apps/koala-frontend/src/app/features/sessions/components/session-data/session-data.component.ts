@@ -8,6 +8,7 @@ import { FormGroup } from '@angular/forms';
     './session-data.component.scss',
     '../../session-common.scss',
   ],
+  standalone: false,
 })
 export class SessionDataComponent {
   @Input() basicDataForm!: FormGroup;

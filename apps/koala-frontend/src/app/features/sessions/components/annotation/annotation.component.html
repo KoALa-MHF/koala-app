@@ -24,13 +24,20 @@
   <div [id]="d3Container + d3ContainerID" class="tooltip-container"></div>
 </div>
 
-<p-overlayPanel
+<p-popover
   #annotationDetailOverlay
   [style]="annotationDetailOverlayStyle"
-  [showCloseIcon]="true"
   [dismissable]="false"
   (onHide)="onAnnotationDetailClosed()"
 >
+  <button
+    pButton
+    type="button"
+    class="p-button-text p-button-rounded annotation-detail-close"
+    icon="pi pi-times"
+    [attr.aria-label]="'SESSION.ANNOTATION.DETAIL_OVERLAY.CLOSE' | translate"
+    (click)="annotationDetailOverlay.hide()"
+  ></button>
   <koala-annotation-detail
     #annotationDetail
     [annotation]="selectedDataPoint"
@@ -41,4 +48,4 @@
     (saveAudioComment)="onAnnotationAudioCommentSave($event)"
     (deleteAudioComment)="onAnnotationAudioCommentDelete($event)"
   ></koala-annotation-detail>
-</p-overlayPanel>
+</p-popover>

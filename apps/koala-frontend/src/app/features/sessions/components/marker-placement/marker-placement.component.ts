@@ -8,6 +8,7 @@ import { Marker } from '../../types/marker.entity';
     './marker-placement.component.scss',
     '../../session-common.scss',
   ],
+  standalone: false,
 })
 export class MarkerPlacementComponent {
   @Input() markers!: Marker[];

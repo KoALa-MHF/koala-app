@@ -12,6 +12,7 @@ import { TranslateService } from '@ngx-translate/core';
     './session-media.component.scss',
     '../../session-common.scss',
   ],
+  standalone: false,
 })
 export class SessionMediaComponent {
   @Input() media: Media | null | undefined;

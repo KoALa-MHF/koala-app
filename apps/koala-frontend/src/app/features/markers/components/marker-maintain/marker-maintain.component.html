@@ -1,6 +1,6 @@
 <form [formGroup]="markerDataForm" class="form">
   <div>
-    <p-dropdown
+    <p-select
       data-cy="marker-type-dropdown"
       placeholder="{{ 'MARKER.MAINTAIN.MARKER_TYPE_LABEL' | translate }}"
       [options]="markerTypes"
@@ -8,42 +8,36 @@
       optionValue="type"
       [style]="{ minWidth: '100%' }"
       formControlName="type"
-    ></p-dropdown>
+    ></p-select>
     <small id="marker-name-help" class="field-explanation"
       >{{ 'MARKER.MAINTAIN.MARKER_TYPE_EXPLANATION' | translate }}
     </small>
   </div>
 
   <div>
-    <span class="p-float-label">
+    <p-floatlabel variant="on">
       <input id="marker-name-input" type="text" pInputText aria-describedby="marker-name-help" formControlName="name" />
       <label for="marker-name-input">{{ 'MARKER.MAINTAIN.MARKER_NAME_INPUT_LABEL' | translate }}</label>
-    </span>
+    </p-floatlabel>
     <small id="marker-name-help" class="field-explanation">
       {{ 'MARKER.MAINTAIN.MARKER_NAME_INPUT_EXPLANATION' | translate }}
     </small>
   </div>
 
   <div>
-    <span class="p-float-label">
-      <textarea
-        id="marker-description-textarea"
-        rows="5"
-        cols="30"
-        pInputTextarea
-        formControlName="description"
-      ></textarea>
+    <p-floatlabel variant="on">
+      <textarea id="marker-description-textarea" rows="5" cols="30" pTextarea formControlName="description"></textarea>
       <label for="marker-description-textarea">
         {{ 'MARKER.MAINTAIN.MARKER_DESCRIPTION_INPUT_LABEL' | translate }}
       </label>
-    </span>
+    </p-floatlabel>
     <small id="marker-name-help" class="field-explanation">
       {{ 'MARKER.MAINTAIN.MARKER_DESCRIPTION_INPUT_EXPLANATION' | translate }}
     </small>
   </div>
 
   <div>
-    <span class="p-float-label">
+    <p-floatlabel variant="on">
       <input
         [maxlength]="markerType !== MarkerType.Event ? 6 : 2"
         id="marker-abbreviation-input"
@@ -58,7 +52,7 @@
             : ('MARKER.MAINTAIN.MARKER_ABBREVIATION_INPUT_LABEL_MANDATORY' | translate)
         }}
       </label>
-    </span>
+    </p-floatlabel>
     <small id="marker-name-help" class="field-explanation">
       {{
         markerType !== MarkerType.Slider
@@ -69,7 +63,7 @@
   </div>
 
   <div *ngIf="markerType === MarkerType.Slider">
-    <span class="p-float-label">
+    <p-floatlabel variant="on">
       <p-inputNumber
         data-cy="marker-value-range-from"
         id="marker-value-range-from-input"
@@ -79,14 +73,14 @@
       <label for="marker-value-range-from-input">
         {{ 'MARKER.MAINTAIN.MARKER_RANGE_FROM_INPUT_LABEL' | translate }}
       </label>
-    </span>
+    </p-floatlabel>
     <small id="marker-value-range-from-help" class="field-explanation">
       {{ 'MARKER.MAINTAIN.MARKER_RANGE_FROM_INPUT_EXPLANATION' | translate }}
     </small>
   </div>
 
   <div *ngIf="markerType === MarkerType.Slider">
-    <span class="p-float-label">
+    <p-floatlabel variant="on">
       <p-inputNumber
         data-cy="marker-value-range-to"
         id="marker-value-range-to-input"
@@ -96,7 +90,7 @@
       <label for="marker-value-range-to-input">
         {{ 'MARKER.MAINTAIN.MARKER_RANGE_TO_INPUT_LABEL' | translate }}
       </label>
-    </span>
+    </p-floatlabel>
     <small id="marker-value-range-to-help" class="field-explanation">
       {{ 'MARKER.MAINTAIN.MARKER_RANGE_TO_INPUT_EXPLANATION' | translate }}
     </small>
@@ -131,15 +125,15 @@
           : ('MARKER.MAINTAIN.MARKER_CONTENT_COLOR_INPUT_SLIDER_LABEL' | translate)
       }}
     </h5>
-    <p-inputSwitch
+    <p-toggleswitch
       data-cy="marker-content-color-switch"
       inputId="contentColorSwitch"
       formControlName="contentColor"
-    ></p-inputSwitch>
+    ></p-toggleswitch>
   </div>
 
   <div *ngIf="markerType !== MarkerType.Slider">
-    <p-dropdown
+    <p-select
       data-cy="marker-icon-dropdown"
       placeholder="{{ 'MARKER.MAINTAIN.MARKER_ICON_INPUT_LABEL' | translate }}"
       [options]="icons"
@@ -160,7 +154,7 @@
           <span style="margin-left: 10px">{{ 'ICONS.' + object.name | translate }}</span>
         </span>
       </ng-template>
-    </p-dropdown>
+    </p-select>
     <small id="marker-name-help" class="field-explanation">
       {{ 'MARKER.MAINTAIN.MARKER_ICON_INPUT_EXPLANATION' | translate }}
     </small>

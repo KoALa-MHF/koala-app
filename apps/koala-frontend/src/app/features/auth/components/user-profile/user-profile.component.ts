@@ -10,6 +10,7 @@ import { Subscription } from 'rxjs';
   styleUrls: [
     './user-profile.component.scss',
   ],
+  standalone: false,
 })
 export class UserProfileComponent implements OnInit, OnChanges, OnDestroy {
   @Input() visible = false;

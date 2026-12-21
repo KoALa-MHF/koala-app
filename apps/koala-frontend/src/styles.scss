@@ -38,3 +38,21 @@ body {
   display: inline-block;
   padding-left: 15px;
 }
+
+/* A checkbox together with its label text: clicking the text toggles the checkbox. */
+.checkbox-with-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.checkbox-with-label > p-checkbox {
+  flex: none;
+}
+
+/* group of elements in a toolbar (PrimeNG no longer styles its former p-toolbar-group-* classes) */
+.toolbar-group {
+  display: flex;
+  align-items: center;
+}

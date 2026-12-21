@@ -18,6 +18,7 @@ import { markerRangeValueValidator } from '../../../../shared/greater-than.valid
   styleUrls: [
     './markers-overview.page.css',
   ],
+  standalone: false,
 })
 export class MarkersOverviewPage implements OnInit {
   markers: Marker[] = [];

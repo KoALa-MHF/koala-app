@@ -69,5 +69,6 @@
   },
   "defaultProject": "koala-frontend",
   "nxCloudAccessToken": "MDZmNmFhNGUtNjk5MS00MjM4LWI3ODYtMGVkNmE4OGEwOWI2fHJlYWQtd3JpdGU=",
-  "useInferencePlugins": false
+  "useInferencePlugins": false,
+  "useLegacyCache": true
 }

@@ -8,7 +8,7 @@
 >
   <form [formGroup]="maintainUserProfileForm" class="form dialog-form">
     <div>
-      <span class="p-float-label">
+      <p-floatlabel variant="on">
         <input
           id="display-name-input"
           type="text"
@@ -18,7 +18,7 @@
           [readonly]="user?.role === Role.User"
         />
         <label for="display-name-input">{{ 'AUTH.DISPLAY_NAME_INPUT_LABEL' | translate }}</label>
-      </span>
+      </p-floatlabel>
       <small id="display-name-help" class="field-explanation">
         {{ 'AUTH.DISPLAY_NAME_INPUT_EXPLANATION' | translate }}
       </small>

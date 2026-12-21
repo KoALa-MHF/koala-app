@@ -33,8 +33,8 @@
           icon="pi pi-filter-slash"
           (click)="clear(markerOverviewTable, markerOverviewSearchInput)"
         ></button>
-        <span class="p-input-icon-left">
-          <i class="pi pi-search"></i>
+        <p-iconfield iconPosition="left">
+          <p-inputicon styleClass="pi pi-search"></p-inputicon>
           <input
             #markerOverviewSearchInput
             pInputText
@@ -42,7 +42,7 @@
             (input)="applyFilterGlobal($event, 'contains')"
             placeholder="{{ 'SESSION.MAINTAIN.MARKER.LOAD_MARKER_DIALOG.SEARCH_INPUT_PLACEHOLDER' | translate }}"
           />
-        </span>
+        </p-iconfield>
       </span>
     </div>
   </ng-template>
@@ -79,7 +79,7 @@
           [showAddButton]="false"
         >
           <ng-template pTemplate="filter" let-value let-filter="filterCallback">
-            <p-dropdown
+            <p-select
               [ngModel]="value"
               [options]="types"
               (onChange)="filter($event.value)"
@@ -89,7 +89,7 @@
               <ng-template let-option pTemplate="item">
                 {{ option.label }}
               </ng-template>
-            </p-dropdown>
+            </p-select>
           </ng-template>
         </p-columnFilter>
       </th>
@@ -134,7 +134,7 @@
       <td *ngIf="displayedColumns.icon">
         <p-cellEditor>
           <ng-template pTemplate="input"
-            ><p-dropdown
+            ><p-select
               placeholder="{{ 'MARKER.MAINTAIN.MARKER_ICON_INPUT_LABEL' | translate }}"
               [options]="icons"
               optionValue="code"
@@ -155,7 +155,7 @@
                   <span style="margin-left: 10px">{{ 'ICONS.' + object.name | translate }}</span>
                 </span>
               </ng-template>
-            </p-dropdown></ng-template
+            </p-select></ng-template
           >
           <ng-template pTemplate="output"><koala-marker-icon [iconCode]="marker.icon"></koala-marker-icon></ng-template>
         </p-cellEditor>
@@ -197,21 +197,21 @@
       <td *ngIf="displayedColumns.contentColor">
         <p-cellEditor>
           <ng-template pTemplate="input">
-            <p-inputSwitch
+            <p-toggleswitch
               [trueValue]="'#000000'"
               [falseValue]="'#FFFFFF'"
               [ngModel]="marker.contentColor"
               (ngModelChange)="onMarkerContentColorChange($event, marker)"
               [disabled]="false"
-            ></p-inputSwitch>
+            ></p-toggleswitch>
           </ng-template>
           <ng-template pTemplate="output">
-            <p-inputSwitch
+            <p-toggleswitch
               [trueValue]="'#000000'"
               [falseValue]="'#FFFFFF'"
               [ngModel]="marker.contentColor"
               [disabled]="true"
-            ></p-inputSwitch>
+            ></p-toggleswitch>
           </ng-template>
         </p-cellEditor>
       </td>

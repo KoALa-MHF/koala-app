@@ -13,6 +13,7 @@ import { TranslateService } from '@ngx-translate/core';
     './session-participants-overview.component.scss',
     '../../session-common.scss',
   ],
+  standalone: false,
 })
 export class SessionParticipantsOverviewComponent implements OnInit, OnDestroy {
   @Input() participants: UserSession[] = [];

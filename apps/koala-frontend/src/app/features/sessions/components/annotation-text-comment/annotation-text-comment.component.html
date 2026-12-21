@@ -3,7 +3,7 @@
     *ngIf="displayMode === DisplayMode.EDIT"
     rows="3"
     class="full-width"
-    pInputTextarea
+    pTextarea
     [value]="comment.text"
     (change)="onChange($event)"
   ></textarea>

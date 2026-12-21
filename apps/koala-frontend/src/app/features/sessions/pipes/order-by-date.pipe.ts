@@ -3,6 +3,7 @@ import { Comment } from '../types/comment.entity';
 
 @Pipe({
   name: 'orderByDate',
+  standalone: false,
 })
 export class OrderByDatePipe implements PipeTransform {
   transform(value?: Comment[] | null, order: 'asc' | 'desc' = 'asc'): Comment[] {

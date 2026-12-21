@@ -2,18 +2,18 @@
 
 <div class="form">
   <div>
-    <span class="p-float-label">
+    <p-floatlabel variant="on">
       <textarea
         id="session-participants-email-message"
         [(ngModel)]="invitationMessage"
         rows="5"
         cols="30"
-        pInputTextarea
+        pTextarea
       ></textarea>
       <label for="session-participants-email-message">
         {{ 'SESSION.MAINTAIN.PARTICIPANTS.INVITATION_TEXT_LABEL' | translate }}
       </label>
-    </span>
+    </p-floatlabel>
     <small id="session-name-help" class="field-explanation">
       {{ 'SESSION.MAINTAIN.PARTICIPANTS.INVITATION_TEXT_EXPLANATION' | translate }}
     </small>

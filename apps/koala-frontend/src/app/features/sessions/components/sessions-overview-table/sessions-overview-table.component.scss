@@ -2,6 +2,9 @@
   cursor: pointer;
 }
 
-.p-column-title {
+/* The column titles in the cells are only for the stacked layout on small screens: PrimeNG shows them
+   there (with a rule of higher specificity), but no longer hides them on wider screens. */
+.p-datatable-column-title {
   font-weight: 500;
+  display: none;
 }

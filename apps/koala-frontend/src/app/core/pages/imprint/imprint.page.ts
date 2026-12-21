@@ -6,5 +6,6 @@ import { Component } from '@angular/core';
   styleUrls: [
     './imprint.page.scss',
   ],
+  standalone: false,
 })
 export class ImprintPage {}

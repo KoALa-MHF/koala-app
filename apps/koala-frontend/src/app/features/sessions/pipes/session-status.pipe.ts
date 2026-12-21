@@ -4,6 +4,7 @@ import { SessionStatus } from '../../../graphql/generated/graphql';
 
 @Pipe({
   name: 'sessionStatus',
+  standalone: false,
 })
 export class SessionStatusPipe implements PipeTransform {
   transform(sessions: Session[], status: SessionStatus[]): Session[] {

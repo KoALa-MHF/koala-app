@@ -9,6 +9,7 @@ import { Marker } from '../../types/marker.entity';
     './session-marker-library.component.scss',
     '../../session-common.scss',
   ],
+  standalone: false,
 })
 export class SessionMarkerLibraryComponent implements OnInit {
   @Output() markerAdd = new EventEmitter<Marker[]>();

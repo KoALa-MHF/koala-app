@@ -21,7 +21,7 @@ import 'd3-transition';
 import { AnnotationAudioComment } from '../annotation-audio-comment/annotation-audio-comment.component';
 import { AnnotationDetailComponent } from '../annotation-detail/annotation-detail.component';
 import { CreateAnnotationTextComment } from '../annotation-text-comment-list/annotation-text-comment-list.component';
-import { OverlayPanel } from 'primeng/overlaypanel';
+import { Popover } from 'primeng/popover';
 import { AnnotationService } from '../../services/annotation.service';
 import { Subscription } from 'rxjs';
 
@@ -51,6 +51,7 @@ export interface DataPoint {
     './annotation.component.scss',
     '../../session-common.scss',
   ],
+  standalone: false,
 })
 export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy {
   @Input() annotationData?: Map<number, Array<DataPoint>> = new Map<number, Array<DataPoint>>();
@@ -99,7 +100,7 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
   private layoutHeight = 0;
   d3tooltip: any;
 
-  @ViewChild('annotationDetailOverlay') annotationDetailOverlay?: OverlayPanel;
+  @ViewChild('annotationDetailOverlay') annotationDetailOverlay?: Popover;
   annotationDetailOverlayStyle = { top: '0px', left: '0px' };
   selectedDataPoint: DataPoint | null = null;
   private annotationSelectedSubscription: Subscription | undefined;

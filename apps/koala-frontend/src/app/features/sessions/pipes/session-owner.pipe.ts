@@ -3,6 +3,7 @@ import { Session } from '../types/session.entity';
 
 @Pipe({
   name: 'isSessionOwner',
+  standalone: false,
 })
 export class SessionOwnerPipe implements PipeTransform {
   transform(sessions: Session[], ownerOnly: boolean): Session[] {

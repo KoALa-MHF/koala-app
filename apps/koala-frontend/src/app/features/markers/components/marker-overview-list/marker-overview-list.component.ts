@@ -24,6 +24,7 @@ export interface DisplayedColumns {
   styleUrls: [
     './marker-overview-list.component.scss',
   ],
+  standalone: false,
 })
 export class MarkerOverviewListComponent implements OnInit {
   @Input() markers!: Marker[];

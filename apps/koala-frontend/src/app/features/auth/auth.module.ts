@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { LoginPage } from './pages/login-page/login.page';
 import { SharedModule } from '../../shared/shared.module';
 import { InputTextModule } from 'primeng/inputtext';
+import { FloatLabelModule } from 'primeng/floatlabel';
 import { ImageModule } from 'primeng/image';
 import { DialogModule } from 'primeng/dialog';
 
@@ -19,6 +20,7 @@ import { AuthGuard } from './guards/auth.guard';
     CommonModule,
     SharedModule,
     InputTextModule,
+    FloatLabelModule,
     ImageModule,
     AuthRoutingModule,
     DialogModule,

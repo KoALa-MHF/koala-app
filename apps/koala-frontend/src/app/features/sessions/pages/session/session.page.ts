@@ -32,6 +32,7 @@ import { BlockNavigationIfUnsavedChanges } from '../../guards/session-unsaved-ch
   styleUrls: [
     './session.page.scss',
   ],
+  standalone: false,
 })
 export class SessionPage implements OnInit, OnDestroy, BlockNavigationIfUnsavedChanges {
   @ViewChild('sessionVideo', { static: true }) sessionVideo!: ElementRef<HTMLMediaElement>;
