@@ -41,6 +41,8 @@ export interface DataPoint {
   comments?: Comment[];
 }
 
+const LANE_LABEL_SIZE = 24;
+
 @Component({
   selector: 'koala-app-annotation',
   templateUrl: './annotation.component.html',
@@ -171,7 +173,7 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
 
     text
       .style('visibility', (m: Marker) => (m.visible ? 'visible' : 'hidden'))
-      .attr('y', (m: Marker) => this.getLineY(m) - 10);
+      .attr('y', (m: Marker) => this.getLineY(m) - LANE_LABEL_SIZE / 2);
     text.enter().each((m: Marker, i: number, elements: any) => {
       this.drawLineText(m, elements[i], i);
     });
@@ -193,7 +195,7 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
     line
       .enter()
       .append('line')
-      .style('stroke', 'black')
+      .style('stroke', 'var(--koala-lane-color)')
       .attr('class', 'marker')
       .attr('stroke-width', 1)
       .attr('x1', 1)
@@ -203,26 +205,30 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
       .attr('visibility', (m: Marker) => (m.visible ? 'visible' : 'hidden'));
   }
 
+  // The lane label is a small chip in the marker's colors with its icon or abbreviation
   private drawLineText(m: Marker, element: any, index: number) {
     const height = this.getLineY(m);
-    element = d3
+    const label = d3
       .select(element)
       .append('svg:foreignObject')
-      .attr('width', '30px')
-      .attr('height', '30px')
-      .attr('y', height - 10)
+      .attr('width', `${LANE_LABEL_SIZE}px`)
+      .attr('height', `${LANE_LABEL_SIZE}px`)
+      .attr('y', height - LANE_LABEL_SIZE / 2)
       .attr('id', `marker_text${index}`)
-      .attr('visibility', m.visible ? 'visible' : 'hidden');
-    if (m.icon) {
-      const icon = this.markerService.getIconByCode(m.icon);
-      element.attr('font-family', 'primeicons');
-      if ((icon && icon.source === 'noto') || (icon && icon.source === 'noto_emoji')) {
-        element.html(icon?.code || '').style('font-size', 'x-large');
-      } else {
-        element.attr('class', `pi pi-${icon?.code}`);
-      }
+      .attr('visibility', m.visible ? 'visible' : 'hidden')
+      .append('xhtml:div')
+      .attr('class', 'lane-label')
+      .attr('title', m.name)
+      .style('background-color', m.color)
+      .style('color', m.contentColor);
+    // unknown icon codes fall back to the abbreviation, otherwise the label stays empty
+    const icon = m.icon ? this.markerService.getIconByCode(m.icon) : undefined;
+    if (icon && (icon.source === 'noto' || icon.source === 'noto_emoji')) {
+      label.html(icon.code);
+    } else if (icon) {
+      label.append('xhtml:i').attr('class', `pi pi-${icon.code}`);
     } else {
-      element.text(m.abbreviation || '');
+      label.text(m.abbreviation || '');
     }
   }
 
@@ -386,7 +392,7 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
     line
       .enter()
       .append('line')
-      .style('stroke', 'rgba(73, 157, 255, 0.95)')
+      .style('stroke', 'var(--koala-wave-cursor-color)')
       .attr('id', 'timeline')
       .attr('stroke-width', 2);
   }

@@ -1,10 +1,10 @@
-<div>
+<div class="media-player">
   <button
     pButton
     pRipple
     data-cy="session-media-play-btn"
     (click)="onPlay()"
-    class="p-button-text p-button-lg"
+    class="p-button-rounded p-button-lg play-button"
     [icon]="playIcon"
   ></button>
   <button
@@ -12,7 +12,7 @@
     pRipple
     data-cy="session-media-stop-btn"
     (click)="onStop()"
-    class="p-button-text p-button-lg"
+    class="p-button-rounded p-button-text p-button-lg"
     icon="pi pi-stop"
   ></button>
 </div>

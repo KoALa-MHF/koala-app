@@ -1,8 +1,43 @@
+// block instead of inline, so buttons and slider are not aligned on the text baseline
+:host {
+  display: block;
+}
+
 .marker-button {
   height: 64px;
+  gap: 10px;
   justify-content: center;
   align-items: center;
   display: flex;
+  border: none;
+  border-radius: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 1px 2px rgba(16, 40, 38, 0.12), 0 6px 16px rgba(16, 40, 38, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+// an unknown icon renders nothing; without this the gap would push the abbreviation off center
+koala-marker-icon:empty {
+  display: none;
+}
+
+.marker-button:disabled {
+  box-shadow: none;
+}
+
+// only real buttons lift on hover; the slider container is a div and is never :disabled
+button.marker-button:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(16, 40, 38, 0.14), 0 10px 24px rgba(16, 40, 38, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker-button,
+  button.marker-button:not(:disabled):hover {
+    transition: none;
+    transform: none;
+  }
 }
 
 .marker-button-event {
@@ -18,9 +53,18 @@
 }
 
 .slider-marker {
-  padding: 1.5vw;
-  border-radius: 4px;
-  box-shadow: 0 3px 1px -2px rgba(0, 0, 0, 0.2), 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+  padding: 0 20px;
+}
+
+// disabled like the PrimeNG buttons next to it (.p-disabled, .p-component:disabled), without fading the slider twice
+.slider-marker-disabled {
+  opacity: 0.6;
+  box-shadow: none;
+
+  ::ng-deep .p-slider.p-disabled {
+    opacity: 1;
+  }
 }
 
 :host ::ng-deep .black-slider .p-slider-handle {

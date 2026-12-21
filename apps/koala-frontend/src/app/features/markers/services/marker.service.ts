@@ -12,7 +12,7 @@ import { Observable, map } from 'rxjs';
 import { ApolloQueryResult } from '@apollo/client/core';
 import { Marker } from '../../sessions/types/marker.entity';
 
-export const DEFAULT_ICON_COLOR = '#555bcf';
+export const DEFAULT_ICON_COLOR = '#0f766e';
 export const DEFAULT_VALUE_RANGE_FROM = 0;
 export const DEFAULT_VALUE_RANGE_TO = 10;
 

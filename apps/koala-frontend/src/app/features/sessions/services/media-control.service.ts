@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { WaveSurferEvents } from 'wavesurfer.js';
 import WaveSurfer from 'wavesurfer.js';
 import TimelinePlugin from 'wavesurfer.js/dist/plugins/timeline.js';
+import HoverPlugin from 'wavesurfer.js/dist/plugins/hover.js';
 import { EventHandler } from 'wavesurfer.js/types/util';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
@@ -11,6 +12,37 @@ import { SessionsService } from './sessions.service';
 import { AccessTokenService } from '../../auth/services/access-token.service';
 import { SwitchTubeWaveSurferMock } from './switchtube-wavesurfer.mock';
 import { YouTubeWaveSurferMock } from './youtube-wavesurfer.mock';
+
+// Label intervals in seconds; the smallest one that leaves enough room between two labels is used
+const TIMELINE_INTERVALS = [
+  1,
+  2,
+  5,
+  10,
+  15,
+  30,
+  60,
+  120,
+  300,
+  600,
+  900,
+  1800,
+  3600,
+];
+const MIN_PIXELS_BETWEEN_LABELS = 70;
+
+function formatTime(sec: number): string {
+  // round first: tick positions are sums of fractions (e.g. 0.2 + 0.2 + ...), 2 seconds may arrive as 1.9999
+  const total = Math.round(sec);
+  const minutes = Math.floor(total / 60);
+  const seconds = total % 60;
+  return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+}
+
+// Waveform colors come from CSS custom properties (styles.scss), so they follow the theme
+function cssColor(property: string, fallback: string): string {
+  return getComputedStyle(document.documentElement).getPropertyValue(property).trim() || fallback;
+}
 
 export enum MediaActions {
   Play = 1,
@@ -102,16 +134,29 @@ export class MediaControlService {
         ? new YouTubeWaveSurferMock(mediaIFrame!)
         : WaveSurfer.create({
             container: `#${this.uuid}`,
-            cursorColor: 'rgba(73,157,255,.95)',
+            cursorColor: cssColor('--koala-wave-cursor-color', '#0f766e'),
             cursorWidth: 2,
-            progressColor: 'rgba(0,0,0,.9)',
-            waveColor: 'rgba(73,157,158,1)',
+            progressColor: cssColor('--koala-wave-progress-color', '#14b8a6'),
+            waveColor: cssColor('--koala-wave-color', '#a7dcd5'),
+            barWidth: 2,
+            barGap: 1,
+            barRadius: 2,
             autoCenter: true,
             normalize: true,
             hideScrollbar: false,
             height: isVideoSession ? 0 : 100,
             media: mediaElement,
-            plugins: [],
+            plugins: isVideoSession
+              ? []
+              : [
+                  HoverPlugin.create({
+                    lineColor: cssColor('--koala-wave-cursor-color', '#0f766e'),
+                    lineWidth: 1,
+                    labelBackground: cssColor('--koala-wave-cursor-color', '#0f766e'),
+                    labelColor: '#ffffff',
+                    labelSize: '11px',
+                  }),
+                ],
           })
     );
 
@@ -328,28 +373,18 @@ export class MediaControlService {
     const timelineContainer = document.getElementById(`${this.uuid}-timeline`);
     if (!timelineContainer) return;
     const w = this.getWave();
-    let interval = 5;
-    const ratio = timelineContainer.getBoundingClientRect().width / (w.getDuration() / 10);
-    if (ratio < 30) {
-      interval = 20;
-    }
+    const pixelsPerSecond = timelineContainer.getBoundingClientRect().width / Math.max(w.getDuration(), 1);
+    const interval =
+      TIMELINE_INTERVALS.find((seconds) => seconds * pixelsPerSecond >= MIN_PIXELS_BETWEEN_LABELS) ??
+      TIMELINE_INTERVALS[TIMELINE_INTERVALS.length - 1];
     const pl = TimelinePlugin.create({
       container: timelineContainer,
-      timeInterval: interval,
-      secondaryLabelInterval: interval * 2,
-      primaryLabelInterval: interval * 2,
-      formatTimeCallback: (sec: number) => {
-        const minutes = Math.floor(sec / 60);
-        const seconds = sec % 60;
-        let secondsLabel;
-
-        if (seconds < 10) {
-          secondsLabel = '0' + seconds;
-        } else {
-          secondsLabel = seconds.toString();
-        }
-        return minutes + ':' + secondsLabel;
-      },
+      // a tick every fifth of the label interval; label intervals are given in seconds
+      timeInterval: interval / 5,
+      primaryLabelInterval: interval,
+      secondaryLabelInterval: interval,
+      style: { color: cssColor('--text-color-secondary', '#6b7280'), fontSize: '11px' },
+      formatTimeCallback: formatTime,
     });
     w.registerPlugin(pl);
     // force rerender
