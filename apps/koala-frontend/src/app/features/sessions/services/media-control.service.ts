@@ -99,20 +99,20 @@ export class MediaControlService {
       media?.mimeType === 'external/switchtube'
         ? new SwitchTubeWaveSurferMock(mediaIFrame!)
         : media?.mimeType === 'external/youtube'
-        ? new YouTubeWaveSurferMock(mediaIFrame!)
-        : WaveSurfer.create({
-            container: `#${this.uuid}`,
-            cursorColor: 'rgba(73,157,255,.95)',
-            cursorWidth: 2,
-            progressColor: 'rgba(0,0,0,.9)',
-            waveColor: 'rgba(73,157,158,1)',
-            autoCenter: true,
-            normalize: true,
-            hideScrollbar: false,
-            height: isVideoSession ? 0 : 100,
-            media: mediaElement,
-            plugins: [],
-          })
+          ? new YouTubeWaveSurferMock(mediaIFrame!)
+          : WaveSurfer.create({
+              container: `#${this.uuid}`,
+              cursorColor: 'rgba(73,157,255,.95)',
+              cursorWidth: 2,
+              progressColor: 'rgba(0,0,0,.9)',
+              waveColor: 'rgba(73,157,158,1)',
+              autoCenter: true,
+              normalize: true,
+              hideScrollbar: false,
+              height: isVideoSession ? 0 : 100,
+              media: mediaElement,
+              plugins: [],
+            })
     );
 
     try {

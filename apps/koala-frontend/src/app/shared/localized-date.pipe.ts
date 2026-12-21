@@ -8,7 +8,10 @@ import { TranslateService } from '@ngx-translate/core';
   standalone: false,
 })
 export class LocalizedDatePipe implements PipeTransform {
-  constructor(private translateService: TranslateService, private datePipe: DatePipe) {}
+  constructor(
+    private translateService: TranslateService,
+    private datePipe: DatePipe
+  ) {}
 
   transform(value: string | number | Date, pattern: string = 'medium'): any {
     return this.datePipe.transform(value, pattern, undefined, this.translateService.currentLang);

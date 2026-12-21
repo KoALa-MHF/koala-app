@@ -13,7 +13,10 @@ import { UsersService } from '../users/users.service';
 @Resolver(() => Marker)
 @UseGuards(AuthGuard)
 export class MarkersResolver {
-  constructor(private readonly markersService: MarkersService, private readonly usersService: UsersService) {}
+  constructor(
+    private readonly markersService: MarkersService,
+    private readonly usersService: UsersService
+  ) {}
 
   @Mutation(() => Marker)
   @UseGuards(RegisteredUserGuard)

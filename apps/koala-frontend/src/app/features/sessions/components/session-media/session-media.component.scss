@@ -8,7 +8,9 @@
   border: 1px solid var(--surface-border, #dee2e6);
   border-radius: 6px;
   padding: 1.25rem;
-  transition: border-color 0.2s, opacity 0.2s;
+  transition:
+    border-color 0.2s,
+    opacity 0.2s;
 
   &.is-active {
     border-color: var(--primary-color, #6366f1);

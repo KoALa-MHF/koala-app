@@ -25,7 +25,10 @@ export class MarkersOverviewPage implements OnInit {
 
   maintainMarkerForm;
 
-  constructor(private readonly markerService: MarkerService, private readonly formBuilder: FormBuilder) {
+  constructor(
+    private readonly markerService: MarkerService,
+    private readonly formBuilder: FormBuilder
+  ) {
     this.maintainMarkerForm = this.formBuilder.group(
       {
         type: new FormControl<MarkerType | null>(null, [

@@ -7,7 +7,10 @@ import { Authentication } from './models/autentication.model';
 
 @Resolver(() => Authentication)
 export class AuthResolver {
-  constructor(private readonly authService: AuthService, private readonly usersService: UsersService) {}
+  constructor(
+    private readonly authService: AuthService,
+    private readonly usersService: UsersService
+  ) {}
 
   @Mutation(() => Authentication)
   authenticateUserSession(

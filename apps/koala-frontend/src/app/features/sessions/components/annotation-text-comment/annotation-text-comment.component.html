@@ -8,7 +8,7 @@
     (change)="onChange($event)"
   ></textarea>
   <div *ngIf="displayMode === DisplayMode.DISPLAY" class="comment-info">
-    {{ comment.createdAt | date : 'short' }}
+    {{ comment.createdAt | date: 'short' }}
   </div>
   <div *ngIf="displayMode === DisplayMode.DISPLAY" class="comment" [class.own]="comment.owner?.id === userId">
     <span>{{ comment.text }}</span>

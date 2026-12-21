@@ -453,8 +453,8 @@ export class SessionsService {
               csvHeaderColumn.markerType === MarkerType.Event
                 ? eventMarkerNotPressed.toString()
                 : csvHeaderColumn.markerType === MarkerType.Range
-                ? notDefined.toString()
-                : notDefined.toString();
+                  ? notDefined.toString()
+                  : notDefined.toString();
           }
         });
       }

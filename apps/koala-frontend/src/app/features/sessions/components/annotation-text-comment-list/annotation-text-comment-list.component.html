@@ -30,7 +30,7 @@
 </div>
 
 <!--Existing Comments List-->
-<div *ngFor="let comment of comments | orderByDate : 'desc'">
+<div *ngFor="let comment of comments | orderByDate: 'desc'">
   <koala-annotation-text-comment
     #comment
     [comment]="comment"

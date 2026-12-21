@@ -117,14 +117,14 @@
         <p-tableCheckbox [value]="session"></p-tableCheckbox>
       </td>
       <td data-column="sessionName" data-cy="session-overview-name-col">
-        <span class="p-datatable-column-title">{{ 'SESSION.OVERVIEW.TABLE_HEADER.NAME_COL_LABEL' | translate }}</span
-        >{{ session.name }}
+        <span class="p-datatable-column-title">{{ 'SESSION.OVERVIEW.TABLE_HEADER.NAME_COL_LABEL' | translate }}</span>{{
+          session.name
+        }}
       </td>
       <td data-column="createdAt" data-cy="session-overview-created-at-col" *ngIf="visibleColumns.createdAt">
         <span class="p-datatable-column-title">{{
           'SESSION.OVERVIEW.TABLE_HEADER.CREATION_DATE_COL_LABEL' | translate
-        }}</span
-        >{{ session.createdAt | localizedDate }}
+        }}</span>{{ session.createdAt | localizedDate }}
       </td>
       <td
         data-column="participants"
@@ -133,14 +133,12 @@
       >
         <span class="p-datatable-column-title">{{
           'SESSION.OVERVIEW.TABLE_HEADER.PARTICIPANTS_COL_LABEL' | translate
-        }}</span
-        >{{ session.userSessions?.length || 0 }}
+        }}</span>{{ session.userSessions?.length || 0 }}
       </td>
       <td data-column="updatedAt" data-cy="session-overview-updated-at-col" *ngIf="visibleColumns.changedAt">
         <span class="p-datatable-column-title">{{
           'SESSION.OVERVIEW.TABLE_HEADER.CHANGED_DATE_COL_LABEL' | translate
-        }}</span
-        >{{ session.updatedAt | localizedDate }}
+        }}</span>{{ session.updatedAt | localizedDate }}
       </td>
       <td *ngIf="supportedActions.updateSession" (click)="$event.stopPropagation()">
         <span class="p-datatable-column-title">{{

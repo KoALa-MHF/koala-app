@@ -16,5 +16,7 @@ export class Toolbar extends BaseEntity {
   sessionId: number;
 
   @Column('simple-json', { default: '[]' })
-  markers: [{ markerId: number; visible: boolean }];
+  markers: [
+    { markerId: number; visible: boolean },
+  ];
 }

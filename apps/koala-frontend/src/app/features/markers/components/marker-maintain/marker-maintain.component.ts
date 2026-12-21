@@ -49,5 +49,8 @@ export class MarkerMaintainComponent {
     color.onModelChange(color.inputBgColor);
   }
 
-  constructor(private readonly markersService: MarkerService, private readonly translateService: TranslateService) {}
+  constructor(
+    private readonly markersService: MarkerService,
+    private readonly translateService: TranslateService
+  ) {}
 }

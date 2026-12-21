@@ -7,7 +7,10 @@ import { SamlAuthOptionGuard } from '../core/guards/saml-auth-option.guard';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService, private readonly config: Config) {}
+  constructor(
+    private readonly authService: AuthService,
+    private readonly config: Config
+  ) {}
 
   @Get('sso/saml/login')
   @UseGuards(SamlAuthGuard)

@@ -14,8 +14,12 @@
         hourFormat="24"
         id="session-start-input"
         formControlName="start"
-        [class.ng-dirty]="sessionDatesForm.errors?.['datesWrong'] && (sessionDatesForm.touched || sessionDatesForm.dirty)"
-        [class.ng-invalid]="sessionDatesForm.errors?.['datesWrong'] && (sessionDatesForm.touched || sessionDatesForm.dirty)"
+        [class.ng-dirty]="
+          sessionDatesForm.errors?.['datesWrong'] && (sessionDatesForm.touched || sessionDatesForm.dirty)
+        "
+        [class.ng-invalid]="
+          sessionDatesForm.errors?.['datesWrong'] && (sessionDatesForm.touched || sessionDatesForm.dirty)
+        "
         data-cy="session-maintain-start-date-input"
       ></p-datepicker>
       <label for="session-start-input">{{
@@ -33,8 +37,12 @@
         hourFormat="24"
         id="session-end-input"
         formControlName="end"
-        [class.ng-dirty]="sessionDatesForm.errors?.['datesWrong'] && (sessionDatesForm.touched || sessionDatesForm.dirty)"
-        [class.ng-invalid]="sessionDatesForm.errors?.['datesWrong'] && (sessionDatesForm.touched || sessionDatesForm.dirty)"
+        [class.ng-dirty]="
+          sessionDatesForm.errors?.['datesWrong'] && (sessionDatesForm.touched || sessionDatesForm.dirty)
+        "
+        [class.ng-invalid]="
+          sessionDatesForm.errors?.['datesWrong'] && (sessionDatesForm.touched || sessionDatesForm.dirty)
+        "
         data-cy="session-maintain-end-date-input"
       ></p-datepicker>
       <label for="session-end-input">{{

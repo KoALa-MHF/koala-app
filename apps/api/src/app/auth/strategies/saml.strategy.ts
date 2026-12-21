@@ -33,7 +33,10 @@ export function createSamlConfig(config: SamlConfig): SamlOptions {
 
 @Injectable()
 export class SamlStrategy extends PassportStrategy(Strategy, 'saml') {
-  constructor(private readonly usersService: UsersService, private readonly config: Config) {
+  constructor(
+    private readonly usersService: UsersService,
+    private readonly config: Config
+  ) {
     super(createSamlConfig(config.saml));
   }
 

@@ -10,7 +10,7 @@
       attr.aria-label="{{ 'SESSION.ANNOTATION.DETAIL_OVERLAY.SAVE_BTN' | translate }}"
     ></button>
 
-    <span *ngIf="recording">{{ recordingTime | date : 'mm:ss' }}</span>
+    <span *ngIf="recording">{{ recordingTime | date: 'mm:ss' }}</span>
   </div>
 
   <div *ngIf="!editable && !_mediaId" style="display: flex; justify-content: center">
