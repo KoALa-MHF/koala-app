@@ -5,3 +5,5 @@
 /.github
 /.husky
 /.angular
+
+/.nx/cache

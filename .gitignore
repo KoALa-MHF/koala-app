@@ -50,3 +50,5 @@ uploads*
 .env.json
 
 *.sql
+
+.nx/cache
