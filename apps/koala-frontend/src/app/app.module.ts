@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppComponent } from './app.component';
-import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { HttpClient, HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { WebSocketLink } from '@apollo/client/link/ws';
 
 import { ApolloModule, APOLLO_OPTIONS } from 'apollo-angular';
@@ -43,7 +43,6 @@ export function HttpLoaderFactory(http: HttpClient) {
   ],
   imports: [
     BrowserModule,
-    HttpClientModule,
     ApolloModule,
     CoreModule,
     SharedModule,
@@ -112,6 +111,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     },
     MessageService,
     ConfirmationService,
+    provideHttpClient(withInterceptorsFromDi()),
   ],
   bootstrap: [
     AppComponent,

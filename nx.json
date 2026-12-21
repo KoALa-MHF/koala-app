@@ -26,7 +26,7 @@
       ],
       "cache": true
     },
-    "lint": {
+    "@nx/eslint:lint": {
       "inputs": [
         "default",
         "{workspaceRoot}/.eslintrc.json"
@@ -53,20 +53,21 @@
     "packageManager": "npm"
   },
   "generators": {
-    "@nrwl/angular:application": {
+    "@nx/angular:application": {
       "style": "scss",
       "linter": "eslint",
       "unitTestRunner": "jest",
       "e2eTestRunner": "cypress"
     },
-    "@nrwl/angular:library": {
+    "@nx/angular:library": {
       "linter": "eslint",
       "unitTestRunner": "jest"
     },
-    "@nrwl/angular:component": {
+    "@nx/angular:component": {
       "style": "scss"
     }
   },
   "defaultProject": "koala-frontend",
-  "nxCloudAccessToken": "MDZmNmFhNGUtNjk5MS00MjM4LWI3ODYtMGVkNmE4OGEwOWI2fHJlYWQtd3JpdGU="
+  "nxCloudAccessToken": "MDZmNmFhNGUtNjk5MS00MjM4LWI3ODYtMGVkNmE4OGEwOWI2fHJlYWQtd3JpdGU=",
+  "useInferencePlugins": false
 }
