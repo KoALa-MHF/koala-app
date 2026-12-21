@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
-import { MutationResult } from 'apollo-angular';
+import { Apollo } from 'apollo-angular';
 import { Observable, Subject, of } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
+import { queryData } from '../../../shared/query-data.operator';
 import {
   CreateNewSessionGQL,
   DeleteSessionGQL,
@@ -82,50 +83,62 @@ export class SessionsService {
   ) {}
 
   getAll(): Observable<Session[]> {
-    return this.getSessionGQL.fetch({}, { fetchPolicy: 'no-cache' }).pipe(map((data) => data.data.sessions));
+    return this.getSessionGQL.fetch({ fetchPolicy: 'no-cache' }).pipe(
+      queryData(),
+      map((data) => data.sessions)
+    );
   }
 
   getSessionIdBySessionCode(code: string): Observable<number> {
-    return this.getOneSessionBySessionCodeGQL
-      .fetch({ code }, { fetchPolicy: 'no-cache' })
-      .pipe(map((response) => parseInt(response.data.sessionByCode.id)));
+    return this.getOneSessionBySessionCodeGQL.fetch({ variables: { code }, fetchPolicy: 'no-cache' }).pipe(
+      queryData(),
+      map((data) => parseInt(data.sessionByCode.id))
+    );
   }
 
   getOne(id: number): Observable<Session> {
     return this.getOneSessionGQL
-      .fetch(
-        {
+      .fetch({
+        variables: {
           sessionId: id,
         },
-        { fetchPolicy: 'no-cache' }
-      )
-      .pipe(map((data) => data.data.session));
+        fetchPolicy: 'no-cache',
+      })
+      .pipe(
+        queryData(),
+        map((data) => data.session)
+      );
   }
 
   create(session: CreateSessionInput) {
-    return this.createSessionGQL.mutate({ session });
+    return this.createSessionGQL.mutate({ variables: { session } });
   }
 
   update(id: number, session: UpdateSessionInput) {
     return this.updateSessionGQL.mutate({
-      id,
-      session,
+      variables: {
+        id,
+        session,
+      },
     });
   }
 
   delete(id: number) {
-    return this.deleteSessionGQL.mutate({ id });
+    return this.deleteSessionGQL.mutate({ variables: { id } });
   }
 
   subscribeUpdated(id: number) {
     return this.onSessionUpdatedGQL
       .subscribe({
-        sessionId: id.toString(),
+        variables: {
+          sessionId: id.toString(),
+        },
       })
       .pipe(
         map((response) => {
           if (response.data) {
-            const session: Session = response.data.sessionUpdated;
+            // copy the result, because Apollo Client freezes results read from its cache
+            const session: Session = { ...response.data.sessionUpdated };
             if (session && this.focusSession && this.focusSession.id === session.id && this.focusSession.media) {
               //take over owner and isAudio information
               session.media = this.focusSession.media;
@@ -159,19 +172,21 @@ export class SessionsService {
 
           this.createSessionGQL
             .mutate({
-              session: {
-                name: session.name + ' Copy',
-                description: session.description,
-                displaySampleSolution: session.displaySampleSolution,
-                editable: session.editable,
-                enableLiveAnalysis: session.enableLiveAnalysis,
-                enablePlayer: session.enablePlayer,
-                end: session.end,
-                start: session.start,
+              variables: {
+                session: {
+                  name: session.name + ' Copy',
+                  description: session.description,
+                  displaySampleSolution: session.displaySampleSolution,
+                  editable: session.editable,
+                  enableLiveAnalysis: session.enableLiveAnalysis,
+                  enablePlayer: session.enablePlayer,
+                  end: session.end,
+                  start: session.start,
+                },
               },
             })
             .subscribe({
-              next: (newSessionResult: MutationResult<CreateNewSessionMutation>) => {
+              next: (newSessionResult: Apollo.MutateResult<CreateNewSessionMutation>) => {
                 const newToolbar = newSessionResult.data?.createSession.toolbars[0];
 
                 if (newToolbar && sourceMarkers) {
@@ -205,7 +220,7 @@ export class SessionsService {
 
       this.lastPlayPosition = this.focusSession?.playPosition || 0;
 
-      return this.setPlayModeGQL.mutate({ sessionId, setPlayModeInput: playModeInput }).pipe(
+      return this.setPlayModeGQL.mutate({ variables: { sessionId, setPlayModeInput: playModeInput } }).pipe(
         map((response) => {
           const session = response.data?.setPlayMode;
           if (session) {
@@ -219,7 +234,7 @@ export class SessionsService {
   }
 
   setPlayPosition(sessionId: number, playPosition: number) {
-    return this.setPlayPositionGQL.mutate({ sessionId, setPlayPositionInput: { playPosition } }).pipe(
+    return this.setPlayPositionGQL.mutate({ variables: { sessionId, setPlayPositionInput: { playPosition } } }).pipe(
       map((response) => {
         const session = response.data?.setPlayPosition;
         if (session) {
@@ -240,7 +255,7 @@ export class SessionsService {
   }
 
   setMediaDuration(sessionId: number, mediaDuration: number) {
-    return this.setMediaDurationGQL.mutate({ sessionId, setMediaDurationInput: { mediaDuration } });
+    return this.setMediaDurationGQL.mutate({ variables: { sessionId, setMediaDurationInput: { mediaDuration } } });
   }
 
   setFocusSession(sessionId: number) {
@@ -268,16 +283,20 @@ export class SessionsService {
   }
 
   createSessionJSON(sessionId: number): Observable<Session> {
-    return this.sessionExportGQL
-      .fetch({ sessionId }, { fetchPolicy: 'no-cache' })
-      .pipe(map((data) => data.data.session));
+    return this.sessionExportGQL.fetch({ variables: { sessionId }, fetchPolicy: 'no-cache' }).pipe(
+      queryData(),
+      map((data) => data.session)
+    );
   }
 
   createSessionCSV(sessionId: number): Promise<string> {
     return new Promise((resolve, reject) => {
       this.sessionCSVExportGQL
-        .fetch({ sessionId }, { fetchPolicy: 'no-cache' })
-        .pipe(map((data) => data.data.session))
+        .fetch({ variables: { sessionId }, fetchPolicy: 'no-cache' })
+        .pipe(
+          queryData(),
+          map((data) => data.session)
+        )
         .subscribe({
           next: async (session) => {
             //get all markers for session
@@ -347,9 +366,8 @@ export class SessionsService {
     return new Promise((resolve, reject) => {
       const markers: Marker[] = [];
       this.markerService.getAll(markerIds).subscribe({
-        next: (result) => {
+        next: (allMarkers) => {
           //take read markers and put them in sorting order from toolbar
-          const allMarkers = result.data?.markers;
 
           if (allMarkers) {
             markerIds.forEach((markerId) => {

@@ -28,31 +28,31 @@ export class AnnotationService {
   ) {}
 
   create(annotation: CreateAnnotationInput) {
-    return this.createAnnotationGQL.mutate({ createAnnotation: annotation });
+    return this.createAnnotationGQL.mutate({ variables: { createAnnotation: annotation } });
   }
 
   remove(id: number) {
-    return this.deleteAnnotationGQL.mutate({ id });
+    return this.deleteAnnotationGQL.mutate({ variables: { id } });
   }
 
   updateNote(id: number, note: string) {
-    return this.updateAnnotationNoteGQL.mutate({ id, note });
+    return this.updateAnnotationNoteGQL.mutate({ variables: { id, note } });
   }
 
   removeMedia(id: number) {
-    return this.removeAnnotationAudioGQL.mutate({ id });
+    return this.removeAnnotationAudioGQL.mutate({ variables: { id } });
   }
 
   createComment(id: number, text: string) {
-    return this.createAnnotationCommentGQL.mutate({ annotationId: id, commentText: text });
+    return this.createAnnotationCommentGQL.mutate({ variables: { annotationId: id, commentText: text } });
   }
 
   updateComment(commentId: number, text: string) {
-    return this.updateAnnotationCommentGQL.mutate({ commentId, commentText: text });
+    return this.updateAnnotationCommentGQL.mutate({ variables: { commentId, commentText: text } });
   }
 
   removeComment(commentId: number) {
-    return this.removeAnnotationCommentGQL.mutate({ commentId });
+    return this.removeAnnotationCommentGQL.mutate({ variables: { commentId } });
   }
 
   setSelected(annotationId: number) {

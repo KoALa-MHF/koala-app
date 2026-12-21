@@ -62,7 +62,6 @@ export class MarkersOverviewPage implements OnInit {
     this.markerService
       .getAll()
       .pipe(
-        map((response) => response.data.markers),
         map((markers) =>
           markers.map((marker: MarkerGraphQL) => {
             return { ...marker, visible: true } as Marker;

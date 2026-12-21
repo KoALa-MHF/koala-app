@@ -7,7 +7,7 @@ import { WebSocketLink } from '@apollo/client/link/ws';
 
 import { provideApollo } from 'apollo-angular';
 import { HttpLink } from 'apollo-angular/http';
-import { InMemoryCache, split } from '@apollo/client/core';
+import { ApolloLink, InMemoryCache } from '@apollo/client';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -91,7 +91,7 @@ export function HttpLoaderFactory(http: HttpClient) {
         uri: uri,
       });
 
-      const link = split(
+      const link = ApolloLink.split(
         // split based on operation type
         ({ query }) => {
           const { kind, operation } = getMainDefinition(query) as OperationDefinitionNode;

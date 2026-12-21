@@ -385,9 +385,8 @@ export class SessionMaintainPage implements OnInit, OnDestroy {
   Session Marker Handling
   ----------------------------*/
   private refreshSessionMarkers(markerIds: number[]) {
-    this.markerService.getAll(markerIds).subscribe((result) => {
+    this.markerService.getAll(markerIds).subscribe((markers) => {
       //take read markers and put them in sorting order from toolbar
-      const markers = result.data?.markers;
 
       if (markers) {
         //clear existing markers, because the complete set has been loaded newly

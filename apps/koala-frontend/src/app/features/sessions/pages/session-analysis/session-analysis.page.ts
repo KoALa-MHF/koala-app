@@ -183,8 +183,7 @@ export class SessionAnalysisPage implements OnInit, OnDestroy {
       const toolbar = toolbars[0];
       const toolbarMarkers = toolbar?.markers || [];
       const markerIds: Array<number> = toolbarMarkers.map((marker) => parseInt(marker.markerId));
-      this.markerService.getAll(markerIds).subscribe((result) => {
-        const markers = result.data?.markers;
+      this.markerService.getAll(markerIds).subscribe((markers) => {
         for (const toolbarMarker of toolbarMarkers) {
           const marker = markers.find((t) => t.id == parseInt(toolbarMarker.markerId));
           if (marker) {

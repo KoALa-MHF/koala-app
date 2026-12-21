@@ -19,21 +19,27 @@ export class ToolbarsService {
 
   update(id: number, updateToolbarInput: UpdateToolbarInput) {
     return this.updateToolbarGQL.mutate({
-      id,
-      updateToolbarInput,
+      variables: {
+        id,
+        updateToolbarInput,
+      },
     });
   }
 
   setVisibilityForMarker(id: number, setToolbarMarkerVisibilityInput: SetToolbarMarkerVisibilityInput) {
     return this.setMarkerVisibilityInToolbarGQL.mutate({
-      id,
-      setToolbarMarkerVisibilityInput,
+      variables: {
+        id,
+        setToolbarMarkerVisibilityInput,
+      },
     });
   }
 
   subscribeUpdated(id: number) {
     return this.onToolbarUpdatedGQL.subscribe({
-      toolbarId: id.toString(),
+      variables: {
+        toolbarId: id.toString(),
+      },
     });
   }
 }

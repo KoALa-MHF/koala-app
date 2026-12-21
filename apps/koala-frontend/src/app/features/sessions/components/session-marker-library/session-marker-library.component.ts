@@ -35,8 +35,8 @@ export class SessionMarkerLibraryComponent implements OnInit {
   }
 
   private loadAllMarker() {
-    this.markerService.getAll().subscribe((result) => {
-      this.markers = result.data.markers.map((marker) => {
+    this.markerService.getAll().subscribe((markers) => {
+      this.markers = markers.map((marker) => {
         return { ...marker, visible: true };
       });
     });

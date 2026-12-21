@@ -35,8 +35,8 @@ export class SessionInfoPage implements OnInit {
         const markerIds = toolbar.markers?.map((marker) => parseInt(marker.markerId));
 
         if (markerIds) {
-          this.markerService.getAll(markerIds).subscribe((response) => {
-            this.markers = response.data.markers.map((marker) => {
+          this.markerService.getAll(markerIds).subscribe((markers) => {
+            this.markers = markers.map((marker) => {
               return { ...marker, visible: true };
             });
           });

@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { MessageService } from 'primeng/api';
 import { BehaviorSubject, map } from 'rxjs';
+import { queryData } from '../../../shared/query-data.operator';
 import { AuthenticateSessionCodeGQL, GetUserGQL, UpdateUserGQL } from '../../../graphql/generated/graphql';
 import { SessionsService } from '../../sessions/services/sessions.service';
 import { AccessTokenService } from './access-token.service';
@@ -35,7 +36,9 @@ export class AuthService {
     return new Promise((resolve, reject) => {
       this.authenticateSessionCodeGQL
         .mutate({
-          sessionCode,
+          variables: {
+            sessionCode,
+          },
         })
         .subscribe({
           next: (result) => {
@@ -80,12 +83,17 @@ export class AuthService {
   }
 
   public me() {
-    return this.meGQL.fetch({}, { fetchPolicy: 'no-cache' }).pipe(map((data) => data.data.me));
+    return this.meGQL.fetch({ fetchPolicy: 'no-cache' }).pipe(
+      queryData(),
+      map((data) => data.me)
+    );
   }
 
   public updateUser(displayName: string) {
     return this.updateMeGQL.mutate({
-      displayName,
+      variables: {
+        displayName,
+      },
     });
   }
 

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { MutationResult } from 'apollo-angular';
+import { Apollo } from 'apollo-angular';
 import { Observable } from 'rxjs';
 import {
   CreateUserSessionGQL,
@@ -29,24 +29,33 @@ export class UserSessionService {
     });
   }
 
-  addParticipantToSession(sessionId: number, email: string): Observable<MutationResult<CreateUserSessionMutation>> {
+  addParticipantToSession(
+    sessionId: number,
+    email: string
+  ): Observable<Apollo.MutateResult<CreateUserSessionMutation>> {
     return this.createUserSessionGQL.mutate({
-      sessionId,
-      email,
+      variables: {
+        sessionId,
+        email,
+      },
     });
   }
 
   inviteParticpants(sessionId: number, userSessionIds: string[], invitationMessage: string) {
     return this.inviteParticipantsGQL.mutate({
-      sessionId,
-      userSessionIds,
-      message: invitationMessage,
+      variables: {
+        sessionId,
+        userSessionIds,
+        message: invitationMessage,
+      },
     });
   }
 
   removeParticipantFromSession(userSessionId: number) {
     return this.removeUserSessionGQL.mutate({
-      userSessionId,
+      variables: {
+        userSessionId,
+      },
     });
   }
 
