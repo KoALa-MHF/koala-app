@@ -205,6 +205,11 @@ export class MediaControlService {
     return resp.blob();
   }
 
+  // false until the media of the current session is loaded
+  public hasWave(): boolean {
+    return this.waves.has(this.uuid);
+  }
+
   private getWave(): WaveSurfer | SwitchTubeWaveSurferMock | YouTubeWaveSurferMock {
     const w = this.waves.get(this.uuid);
     if (w == undefined) {

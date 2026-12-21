@@ -1,10 +1,10 @@
 <div style="display: flex">
-  <svg [id]="d3Labels + d3ContainerID" style="width: 30px; margin-top: 0px"></svg>
+  <svg [id]="d3Labels + d3ContainerID" style="flex: none; width: 30px; margin-top: 0px"></svg>
   <svg (window:resize)="onResize()" [id]="d3Container + d3ContainerID" style="width: 100%"></svg>
   <svg
     [ngStyle]="{ visibility: !displayMode && enableAnnotationDelete ? 'visible' : 'hidden' }"
     [id]="d3Delete + d3ContainerID"
-    style="width: 44px; margin-left: 20px"
+    style="flex: none; width: 44px; margin-left: 20px"
   >
     <foreignObject xmlns="http://www.w3.org/2000/svg" x="0" y="0" width="44" height="100%">
       <div style="position: relative; height: 100%">

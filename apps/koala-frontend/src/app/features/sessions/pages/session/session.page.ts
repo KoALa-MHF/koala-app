@@ -455,6 +455,10 @@ export class SessionPage implements OnInit, OnDestroy, BlockNavigationIfUnsavedC
     if (focusSession?.isVideoSession && !focusSession.isSessionOwner && !focusSession.enablePlayer) {
       return Math.floor(this.currentAudioTime * 1000);
     }
+    // the session can be updated before its media is loaded, then there is no player to ask yet
+    if (focusSession?.isAudioSession && !this.mediaControlService.hasWave()) {
+      return Math.floor(this.currentAudioTime * 1000);
+    }
     return this.sessionControlService.getCurrentTime();
   }
 

@@ -55,9 +55,11 @@
   width: 300px;
 }
 
+/* align the waveform with the annotation content area: labels column (30 px) on the left,
+   delete-button column (44 px + 20 px margin) on the right */
 :host ::ng-deep #wavesurfer-container {
   margin-left: 30px;
-  margin-right: 60px;
+  margin-right: 64px;
 }
 
 #sessionVideo {
