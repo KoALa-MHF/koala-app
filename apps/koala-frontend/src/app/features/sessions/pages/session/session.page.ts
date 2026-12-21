@@ -255,9 +255,7 @@ export class SessionPage implements OnInit, OnDestroy, BlockNavigationIfUnsavedC
     });
   }
 
-  @HostListener('window:beforeunload', [
-    '$event',
-  ])
+  @HostListener('window:beforeunload')
   beforeUnloadHander() {
     return !this.hasUnsavedChanges();
   }

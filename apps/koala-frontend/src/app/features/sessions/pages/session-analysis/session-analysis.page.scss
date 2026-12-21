@@ -104,8 +104,16 @@ koala-app-annotation {
 
 :host ::ng-deep .p-drawer {
   background-color: #c0d7d4;
+  // PrimeNG 21 only sets the width of the inner border, so the other sides get a 3px white border
+  border: 0 none;
 }
 
-:host ::ng-deep .p-drawer .p-drawer-header .p-drawer-close-button {
+// the close button of the drawer has no own class since PrimeNG 21
+:host ::ng-deep .p-drawer .p-drawer-header .p-button {
   color: #dee9ed;
+}
+
+:host ::ng-deep .p-drawer .p-drawer-header .p-button:not(:disabled):hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
 }

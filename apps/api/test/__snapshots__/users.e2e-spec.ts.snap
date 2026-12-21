@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`Users (e2e) Query Me Authenticated SAML users should get the own user data returned with role "User" 1`] = `
 {

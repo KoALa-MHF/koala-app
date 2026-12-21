@@ -1,5 +1,5 @@
 /* eslint-disable */
-export default {
+module.exports = {
   displayName: 'api',
   preset: '../../jest.preset.js',
   globals: {
@@ -11,6 +11,10 @@ export default {
   transform: {
     '^.+\\.[tj]s$': 'ts-jest',
   },
-  moduleFileExtensions: ['ts', 'js', 'html'],
+  moduleFileExtensions: [
+    'ts',
+    'js',
+    'html',
+  ],
   coverageDirectory: '../../coverage/apps/api',
 };

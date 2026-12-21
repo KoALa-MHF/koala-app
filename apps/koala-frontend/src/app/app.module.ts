@@ -8,7 +8,6 @@ import { WebSocketLink } from '@apollo/client/link/ws';
 import { provideApollo } from 'apollo-angular';
 import { HttpLink } from 'apollo-angular/http';
 import { ApolloLink, InMemoryCache } from '@apollo/client';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { AppRoutingModule } from './app-routing.module';
 import { CoreModule } from './core/core.module';
@@ -48,7 +47,6 @@ export function HttpLoaderFactory(http: HttpClient) {
     CoreModule,
     SharedModule,
     AuthModule,
-    BrowserAnimationsModule,
     AppRoutingModule,
     TranslateModule.forRoot({
       loader: {
