@@ -1,22 +1,22 @@
 <div class="session-container">
   <p-tabs [(value)]="activeTab" [scrollable]="true">
     <p-tablist>
-      <p-tab value="settings">{{ 'SESSION.MAINTAIN.TABS.SETTINGS' | translate }}</p-tab>
-      <p-tab *ngIf="!isLiveSession" value="audio" data-cy="session-maintain-audio-tab"
+      <p-tab [value]="tabs.settings">{{ 'SESSION.MAINTAIN.TABS.SETTINGS' | translate }}</p-tab>
+      <p-tab *ngIf="!isLiveSession" [value]="tabs.audio" data-cy="session-maintain-audio-tab"
         >{{ 'SESSION.MAINTAIN.TABS.AUDIO' | translate }}</p-tab
       >
-      <p-tab value="marker">{{ 'SESSION.MAINTAIN.TABS.MARKER' | translate }}</p-tab>
-      <p-tab value="participants">{{ 'SESSION.MAINTAIN.TABS.PARTICIPANTS' | translate }}</p-tab>
+      <p-tab [value]="tabs.marker">{{ 'SESSION.MAINTAIN.TABS.MARKER' | translate }}</p-tab>
+      <p-tab [value]="tabs.participants">{{ 'SESSION.MAINTAIN.TABS.PARTICIPANTS' | translate }}</p-tab>
     </p-tablist>
     <p-tabpanels>
-      <p-tabpanel value="settings">
+      <p-tabpanel [value]="tabs.settings">
         <koala-session-data
           [basicDataForm]="basicDataFormGroup"
           [sessionDatesForm]="datesFormGroup"
           [sessionDetailsForm]="detailsFormGroup"
         ></koala-session-data>
       </p-tabpanel>
-      <p-tabpanel *ngIf="!isLiveSession" value="audio">
+      <p-tabpanel *ngIf="!isLiveSession" [value]="tabs.audio">
         <koala-session-media
           [mediaForm]="mediaFormGroup"
           [media]="session?.media"
@@ -24,7 +24,7 @@
           (deleteMediaEvent)="onDeleteMedia()"
         ></koala-session-media>
       </p-tabpanel>
-      <p-tabpanel value="marker">
+      <p-tabpanel [value]="tabs.marker">
         <koala-session-marker-data
           [markerDataForm]="maintainMarkerForm"
           [previewMarker]="markerPreviewData"
@@ -35,7 +35,7 @@
           (markerSortChange)="onMarkerSortChange($event)"
         ></koala-session-marker-data>
       </p-tabpanel>
-      <p-tabpanel value="participants">
+      <p-tabpanel [value]="tabs.participants">
         <koala-session-participants
           [participants]="participants"
           (participantRemove)="onParticipantRemove($event)"

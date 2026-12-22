@@ -23,6 +23,15 @@ import { UserSessionService } from '../../services/user-session.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Subscription, distinctUntilChanged, pairwise, startWith } from 'rxjs';
 
+// values of the tabs, used in the class and in the template
+export const SessionMaintainTab = {
+  settings: 'settings',
+  audio: 'audio',
+  marker: 'marker',
+  participants: 'participants',
+} as const;
+export type SessionMaintainTab = (typeof SessionMaintainTab)[keyof typeof SessionMaintainTab];
+
 @Component({
   selector: 'koala-session-maintain',
   templateUrl: './session-maintain.page.html',
@@ -41,7 +50,8 @@ export class SessionMaintainPage implements OnInit, OnDestroy {
   participants: UserSession[] = [];
   markers: Array<Marker> = [];
 
-  activeTab = 'settings';
+  readonly tabs = SessionMaintainTab;
+  activeTab: SessionMaintainTab = SessionMaintainTab.settings;
 
   markerTypeValueChangeSubscription?: Subscription;
   basicDataChangeSubscription?: Subscription;
@@ -126,8 +136,8 @@ export class SessionMaintainPage implements OnInit, OnDestroy {
           this.onSave('isLiveSession', newValues.isLiveSession);
 
           if (newValues.isLiveSession) {
-            if (this.activeTab === 'audio') {
-              this.activeTab = 'settings';
+            if (this.activeTab === SessionMaintainTab.audio) {
+              this.activeTab = SessionMaintainTab.settings;
             }
             this.onDeleteMedia();
           }
