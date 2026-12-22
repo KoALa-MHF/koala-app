@@ -123,5 +123,6 @@
   },
   "defaultProject": "koala-frontend",
   "neverConnectToCloud": true,
-  "useInferencePlugins": false
+  "useInferencePlugins": false,
+  "analytics": false
 }

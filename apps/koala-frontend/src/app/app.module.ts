@@ -22,15 +22,15 @@ import localeFr from '@angular/common/locales/fr';
 import { SharedModule } from './shared/shared.module';
 import { AuthModule } from './features/auth/auth.module';
 import { LayoutComponent } from './layout.component';
-import { ToastModule } from 'primeng/toast';
-import { MessageService, ConfirmationService } from 'primeng/api';
-import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { ToastModule } from '@openng/optimus-ui/toast';
+import { MessageService, ConfirmationService } from '@openng/optimus-ui/api';
+import { ConfirmDialogModule } from '@openng/optimus-ui/confirmdialog';
 import { AuthInterceptor } from './features/auth/http-interceptors/auth-interceptor';
 import { getMainDefinition } from '@apollo/client/utilities';
 import { OperationDefinitionNode } from 'graphql';
 import { APP_BASE_HREF, registerLocaleData } from '@angular/common';
 import { AccessTokenService } from './features/auth/services/access-token.service';
-import { providePrimeNG } from 'primeng/config';
+import { provideOptimus } from '@openng/optimus-ui/config';
 import { KoalaPreset } from './koala-theme';
 
 export function HttpLoaderFactory(http: HttpClient) {
@@ -107,15 +107,15 @@ export function HttpLoaderFactory(http: HttpClient) {
     MessageService,
     ConfirmationService,
     provideHttpClient(withInterceptorsFromDi()),
-    providePrimeNG({
+    provideOptimus({
       ripple: true,
       theme: {
         preset: KoalaPreset,
         options: {
           // the app has no dark mode
           darkModeSelector: 'none',
-          // put the PrimeNG styles into a CSS layer, so that the styles of the app override them
-          cssLayer: { name: 'primeng' },
+          // put the Optimus UI styles into a CSS layer, so that the styles of the app override them
+          cssLayer: { name: 'optimus' },
         },
       },
     }),

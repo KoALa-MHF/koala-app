@@ -2,7 +2,7 @@ import { ApplicationRef, Component, ElementRef, OnDestroy, OnInit, ViewChild } f
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../auth/services/auth.service';
 import { MediaControlService, MediaEvent, MediaActions } from '../../services/media-control.service';
-import { MessageService } from 'primeng/api';
+import { MessageService } from '@openng/optimus-ui/api';
 import { SessionsService } from '../../services/sessions.service';
 import { AnnotationService } from '../../services/annotation.service';
 import { MarkerService } from '../../../markers/services/marker.service';
@@ -14,7 +14,7 @@ import { Marker } from '../../types/marker.entity';
 import { filter } from 'rxjs';
 import { NavigationService } from '../../services/navigation.service';
 import { UserSession } from '../../types/user-session.entity';
-import { CheckboxChangeEvent } from 'primeng/checkbox';
+import { CheckboxChangeEvent } from '@openng/optimus-ui/checkbox';
 import { CreateAnnotationTextComment } from '../../components/annotation-text-comment-list/annotation-text-comment-list.component';
 import { Comment } from '../../types/comment.entity';
 import { AnnotationAudioComment } from '../../components/annotation-audio-comment/annotation-audio-comment.component';

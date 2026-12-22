@@ -3,8 +3,8 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { LocalizedDatePipe } from './localized-date.pipe';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
-import { ButtonModule } from 'primeng/button';
+import { ProgressSpinnerModule } from '@openng/optimus-ui/progressspinner';
+import { ButtonModule } from '@openng/optimus-ui/button';
 
 @NgModule({
   declarations: [

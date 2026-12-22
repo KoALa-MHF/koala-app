@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from
 import { Session } from '../../types/session.entity';
 import { environment } from '../../../../../environments/environment';
 import { Clipboard } from '@angular/cdk/clipboard';
-import { MessageService } from 'primeng/api';
+import { MessageService } from '@openng/optimus-ui/api';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({

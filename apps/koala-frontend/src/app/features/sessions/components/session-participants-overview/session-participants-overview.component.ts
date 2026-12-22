@@ -3,7 +3,7 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 import { UserSession } from '../../types/user-session.entity';
 import { SessionsService } from '../../services/sessions.service';
 import { Session } from '../../types/session.entity';
-import { ConfirmationService } from 'primeng/api';
+import { ConfirmationService } from '@openng/optimus-ui/api';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
