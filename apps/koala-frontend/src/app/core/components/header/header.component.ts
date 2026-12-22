@@ -1,14 +1,14 @@
 import { Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { Popover } from 'primeng/popover';
+import { Popover } from '@openng/optimus-ui/popover';
 import { Subscription, filter, map, merge } from 'rxjs';
 import { AuthService } from '../../../features/auth/services/auth.service';
 import { environment } from '../../../../environments/environment';
 import { NavigationService } from '../../../features/sessions/services/navigation.service';
 import { SessionsService } from '../../../features/sessions/services/sessions.service';
 import { Role } from '../../../graphql/generated/graphql';
-import { MenuItem } from 'primeng/api';
+import { MenuItem } from '@openng/optimus-ui/api';
 
 export enum LANGUAGE_CODE {
   GERMAN = 'de',

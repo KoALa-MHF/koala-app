@@ -12,7 +12,7 @@ import {
 import { Marker } from '../../types/marker.entity';
 import { Comment } from '../../types/comment.entity';
 import { MarkerService } from '../../../markers/services/marker.service';
-import { ConfirmationService } from 'primeng/api';
+import { ConfirmationService } from '@openng/optimus-ui/api';
 import { TranslateService } from '@ngx-translate/core';
 import * as d3 from 'd3';
 // d3-transition adds transition() to d3 selections as a side effect. d3 is marked as free of side
@@ -21,7 +21,7 @@ import 'd3-transition';
 import { AnnotationAudioComment } from '../annotation-audio-comment/annotation-audio-comment.component';
 import { AnnotationDetailComponent } from '../annotation-detail/annotation-detail.component';
 import { CreateAnnotationTextComment } from '../annotation-text-comment-list/annotation-text-comment-list.component';
-import { Popover } from 'primeng/popover';
+import { Popover } from '@openng/optimus-ui/popover';
 import { AnnotationService } from '../../services/annotation.service';
 import { Subscription } from 'rxjs';
 

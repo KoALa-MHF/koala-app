@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { Table } from 'primeng/table';
+import { Table } from '@openng/optimus-ui/table';
 import { Marker } from '../../../sessions/types/marker.entity';
 import { TranslateService } from '@ngx-translate/core';
 import { FormGroup } from '@angular/forms';
-import { MessageService } from 'primeng/api';
+import { MessageService } from '@openng/optimus-ui/api';
 import { MarkerType } from '../../../../graphql/generated/graphql';
 import { MarkerService } from '../../services/marker.service';
 import { AuthService } from '../../../auth/services/auth.service';
