@@ -8,7 +8,7 @@ import {
 } from '../../../graphql/generated/graphql';
 import { environment } from '../../../../environments/environment';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
-import { MutationResult } from 'apollo-angular';
+import { Apollo } from 'apollo-angular';
 
 export enum MediaUploadState {
   started,
@@ -22,7 +22,7 @@ export class MediaService {
 
   constructor(private readonly http: HttpClient) {}
 
-  createSessionMedia(sessionId: number, file: File): Observable<MutationResult<CreateSessionMediaMutation>> {
+  createSessionMedia(sessionId: number, file: File): Observable<Apollo.MutateResult<CreateSessionMediaMutation>> {
     return this.upload<CreateSessionMediaMutation>(
       'mutation createSessionMedia($id: Int!, $createMediaInput: CreateMediaInput!) { createSessionMedia(id: $id, createMediaInput: $createMediaInput) { id } }',
       sessionId,
@@ -30,7 +30,10 @@ export class MediaService {
     );
   }
 
-  createAnnotationMedia(annotationId: number, file: File): Observable<MutationResult<CreateAnnotationMediaMutation>> {
+  createAnnotationMedia(
+    annotationId: number,
+    file: File
+  ): Observable<Apollo.MutateResult<CreateAnnotationMediaMutation>> {
     return this.upload<CreateAnnotationMediaMutation>(
       'mutation createAnnotationMedia($id: Int!, $createMediaInput: CreateMediaInput!) { createAnnotationMedia(id: $id, createMediaInput: $createMediaInput) { id } }',
       annotationId,
@@ -41,10 +44,10 @@ export class MediaService {
   createSessionExternalMedia(
     sessionId: number,
     url: string
-  ): Observable<MutationResult<CreateSessionExternalMediaMutation>> {
+  ): Observable<Apollo.MutateResult<CreateSessionExternalMediaMutation>> {
     const graphQLEndpoint = `${environment.graphqlBaseUrl}/graphql`;
 
-    return this.http.post<MutationResult<CreateSessionExternalMediaMutation>>(
+    return this.http.post<Apollo.MutateResult<CreateSessionExternalMediaMutation>>(
       graphQLEndpoint,
       {
         query: `
@@ -69,10 +72,10 @@ export class MediaService {
     );
   }
 
-  removeSessionMedia(sessionId: number): Observable<MutationResult<RemoveSessionMediaMutation>> {
+  removeSessionMedia(sessionId: number): Observable<Apollo.MutateResult<RemoveSessionMediaMutation>> {
     const graphQLEndpoint = `${environment.graphqlBaseUrl}/graphql`;
 
-    return this.http.post<MutationResult<RemoveSessionMediaMutation>>(
+    return this.http.post<Apollo.MutateResult<RemoveSessionMediaMutation>>(
       graphQLEndpoint,
       {
         query: `
@@ -95,7 +98,7 @@ export class MediaService {
   }
 
   // uploads the file as multipart request to a mutation with the variables $id and $createMediaInput
-  private upload<T>(query: string, id: number, file: File): Observable<MutationResult<T>> {
+  private upload<T>(query: string, id: number, file: File): Observable<Apollo.MutateResult<T>> {
     const _map = {
       file: [
         'variables.createMediaInput.file',
@@ -124,7 +127,7 @@ export class MediaService {
     this.mediaUploadState.next(MediaUploadState.started);
 
     return this.http
-      .post<MutationResult<T>>(graphQLEndpoint, formData, {
+      .post<Apollo.MutateResult<T>>(graphQLEndpoint, formData, {
         headers: new HttpHeaders({
           'apollo-require-preflight': 'true',
         }),

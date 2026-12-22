@@ -8,7 +8,10 @@ import { User } from '../users/entities/user.entity';
 
 @Controller('annotations')
 export class AnnotationsController {
-  constructor(private readonly annotationsService: AnnotationsService, private readonly mediaService: MediaService) {}
+  constructor(
+    private readonly annotationsService: AnnotationsService,
+    private readonly mediaService: MediaService
+  ) {}
 
   @Get(':id/media')
   @UseGuards(AuthGuard('jwt'))

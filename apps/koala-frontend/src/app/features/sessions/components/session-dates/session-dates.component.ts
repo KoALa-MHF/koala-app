@@ -15,6 +15,7 @@ interface SessionStatusOption {
     './session-dates.component.scss',
     '../../session-common.scss',
   ],
+  standalone: false,
 })
 export class SessionDatesComponent {
   @Input() sessionDatesForm!: FormGroup;

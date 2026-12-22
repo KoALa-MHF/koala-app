@@ -20,6 +20,7 @@ interface TimelineTick {
   styleUrls: [
     './video-timeline.component.scss',
   ],
+  standalone: false,
 })
 export class VideoTimelineComponent implements OnChanges, AfterViewInit {
   @Input() totalTime = 0;

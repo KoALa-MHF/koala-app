@@ -7,6 +7,7 @@ import { AuthService } from './features/auth/services/auth.service';
   styleUrls: [
     './layout.component.scss',
   ],
+  standalone: false,
 })
 export class LayoutComponent {
   isAuthenticated$ = this.authService.isAuthenticated$;

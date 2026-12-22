@@ -11,14 +11,17 @@ import { TableModule } from 'primeng/table';
 import { MarkerPreviewComponent } from './components/marker-preview/marker-preview.component';
 import { MarkerService } from './services/marker.service';
 import { InputTextModule } from 'primeng/inputtext';
-import { DropdownModule } from 'primeng/dropdown';
+import { FloatLabelModule } from 'primeng/floatlabel';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
+import { SelectModule } from 'primeng/select';
 import { ToolbarModule } from 'primeng/toolbar';
 import { DialogModule } from 'primeng/dialog';
 import { CheckboxModule } from 'primeng/checkbox';
-import { InputTextareaModule } from 'primeng/inputtextarea';
+import { TextareaModule } from 'primeng/textarea';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { ColorPickerModule } from 'primeng/colorpicker';
-import { InputSwitchModule } from 'primeng/inputswitch';
+import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { MarkerMaintainComponent } from './components/marker-maintain/marker-maintain.component';
 import { RippleModule } from 'primeng/ripple';
 
@@ -38,14 +41,17 @@ import { RippleModule } from 'primeng/ripple';
     SliderModule,
     TableModule,
     InputTextModule,
-    DropdownModule,
+    FloatLabelModule,
+    IconFieldModule,
+    InputIconModule,
+    SelectModule,
     ToolbarModule,
     DialogModule,
     CheckboxModule,
-    InputTextareaModule,
+    TextareaModule,
     InputNumberModule,
     ColorPickerModule,
-    InputSwitchModule,
+    ToggleSwitchModule,
     RippleModule,
   ],
   exports: [

@@ -9,7 +9,7 @@ import {
 import { MarkerIcon } from '../../sessions/types/marker-icon.type';
 import MarkerIcons from './marker-icons.json';
 import { Observable, map } from 'rxjs';
-import { ApolloQueryResult } from '@apollo/client/core';
+import { queryData } from '../../../shared/query-data.operator';
 import { Marker } from '../../sessions/types/marker.entity';
 
 export const DEFAULT_ICON_COLOR = '#555bcf';
@@ -27,11 +27,14 @@ export class MarkerService {
   ) {}
 
   create(marker: CreateMarkerInput) {
-    return this.createMarkerGQL.mutate({ createMarker: marker });
+    return this.createMarkerGQL.mutate({ variables: { createMarker: marker } });
   }
 
-  getAll(ids?: Array<number>): Observable<ApolloQueryResult<GetMarkersQuery>> {
-    return this.getMarkersGQL.fetch({ ids }, { fetchPolicy: 'no-cache' });
+  getAll(ids?: Array<number>): Observable<GetMarkersQuery['markers']> {
+    return this.getMarkersGQL.fetch({ variables: { ids }, fetchPolicy: 'no-cache' }).pipe(
+      queryData(),
+      map((data) => data.markers)
+    );
   }
 
   getAllIcons(): MarkerIcon[] {
@@ -46,14 +49,16 @@ export class MarkerService {
   update(id: number, marker: Marker): Observable<Marker> {
     return this.updateMarkerGQL
       .mutate({
-        markerId: id,
-        updateMarkerInput: {
-          name: marker.name,
-          description: marker.description,
-          color: marker.color,
-          contentColor: marker.contentColor,
-          abbreviation: marker.abbreviation,
-          icon: marker.icon,
+        variables: {
+          markerId: id,
+          updateMarkerInput: {
+            name: marker.name,
+            description: marker.description,
+            color: marker.color,
+            contentColor: marker.contentColor,
+            abbreviation: marker.abbreviation,
+            icon: marker.icon,
+          },
         },
       })
       .pipe(

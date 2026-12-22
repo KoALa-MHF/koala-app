@@ -6,5 +6,6 @@ import { Component } from '@angular/core';
   styleUrls: [
     './session-not-active.page.css',
   ],
+  standalone: false,
 })
 export class SessionNotActivePage {}

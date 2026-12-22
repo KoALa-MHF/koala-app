@@ -9,6 +9,7 @@ import { Marker } from '../../types/marker.entity';
     './session-marker-data.component.scss',
     '../../session-common.scss',
   ],
+  standalone: false,
 })
 export class SessionMarkerDataComponent {
   @Input() markerDataForm!: FormGroup;

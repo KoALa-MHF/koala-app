@@ -8,6 +8,7 @@ import { Component, Input } from '@angular/core';
     '../../session-common.scss',
   ],
   providers: [],
+  standalone: false,
 })
 export class MediaWaveComponent {
   @Input() waveContainer: string | undefined;

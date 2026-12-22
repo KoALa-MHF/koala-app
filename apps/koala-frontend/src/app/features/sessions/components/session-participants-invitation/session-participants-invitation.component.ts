@@ -7,6 +7,7 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
     './session-participants-invitation.component.scss',
     '../../session-common.scss',
   ],
+  standalone: false,
 })
 export class SessionParticipantsInvitationComponent {
   invitationMessage = '';

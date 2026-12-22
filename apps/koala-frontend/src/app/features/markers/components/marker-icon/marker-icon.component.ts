@@ -8,6 +8,7 @@ import { MarkerService } from '../../services/marker.service';
   styleUrls: [
     './marker-icon.component.scss',
   ],
+  standalone: false,
 })
 export class MarkerIconComponent {
   @Input() set iconCode(value: string | null | undefined) {

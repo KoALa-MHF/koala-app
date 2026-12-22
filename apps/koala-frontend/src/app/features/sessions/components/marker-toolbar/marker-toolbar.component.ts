@@ -16,6 +16,7 @@ export enum ToolbarMode {
   styleUrls: [
     './marker-toolbar.component.scss',
   ],
+  standalone: false,
 })
 export class MarkerToolbarComponent {
   @Input() toolbarMode: ToolbarMode = ToolbarMode.Maintenance;

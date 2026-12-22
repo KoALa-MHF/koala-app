@@ -4,6 +4,7 @@
   "projectType": "application",
   "sourceRoot": "apps/koala-frontend/src",
   "prefix": "koala",
+  "tags": [],
   "targets": {
     "build": {
       "executor": "@angular-devkit/build-angular:browser",
@@ -26,8 +27,7 @@
         "styles": [
           "apps/koala-frontend/src/styles.scss",
           "node_modules/primeicons/primeicons.css",
-          "node_modules/primeng/resources/themes/mdc-light-indigo/theme.css",
-          "node_modules/primeng/resources/primeng.min.css"
+          "node_modules/flag-icons/css/flag-icons.min.css"
         ],
         "scripts": []
       },
@@ -70,42 +70,37 @@
       "executor": "@angular-devkit/build-angular:dev-server",
       "configurations": {
         "production": {
-          "browserTarget": "koala-frontend:build:production"
+          "buildTarget": "koala-frontend:build:production"
         },
         "development": {
-          "browserTarget": "koala-frontend:build:development"
+          "buildTarget": "koala-frontend:build:development"
         }
       },
       "defaultConfiguration": "development",
       "options": {
         "proxyConfig": "apps/koala-frontend/proxy.conf.json"
-      }
+      },
+      "continuous": true
     },
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",
       "options": {
-        "browserTarget": "koala-frontend:build"
+        "buildTarget": "koala-frontend:build"
       }
     },
     "lint": {
-      "executor": "@nrwl/linter:eslint",
-      "options": {
-        "lintFilePatterns": [
-          "apps/koala-frontend/**/*.ts",
-          "apps/koala-frontend/**/*.html"
-        ]
-      }
+      "executor": "@nx/eslint:lint"
     },
     "test": {
-      "executor": "@nrwl/jest:jest",
+      "executor": "@nx/jest:jest",
       "outputs": [
         "{workspaceRoot}/coverage/{projectRoot}"
       ],
       "options": {
         "jestConfig": "apps/koala-frontend/jest.config.ts",
-        "passWithNoTests": true
+        "passWithNoTests": true,
+        "tsConfig": "apps/koala-frontend/tsconfig.spec.json"
       }
     }
-  },
-  "tags": []
+  }
 }

@@ -19,6 +19,7 @@ import { ExportType } from '../../components/sessions-overview-table/sessions-ov
     './sessions-overview.page.scss',
     '../../session-common.scss',
   ],
+  standalone: false,
 })
 export class SessionsOverviewPage implements OnInit, OnDestroy {
   qrCodeVisible = false;
@@ -29,6 +30,10 @@ export class SessionsOverviewPage implements OnInit, OnDestroy {
   selectedSessions?: Session[];
   selectedSession?: Session;
   userRole = Role.Guest;
+  // initially opened accordion panels: the own sessions for users, the sessions of others for guests
+  openPanels = [
+    'other',
+  ];
   Role = Role;
   SessionStatus = SessionStatus;
 
@@ -56,6 +61,9 @@ export class SessionsOverviewPage implements OnInit, OnDestroy {
 
     this.authService.me().subscribe((response) => {
       this.userRole = response.role;
+      this.openPanels = [
+        this.userRole === Role.User ? 'own' : 'other',
+      ];
     });
   }
 

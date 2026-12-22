@@ -13,6 +13,7 @@ export interface CreateAnnotationTextComment {
   styleUrls: [
     './annotation-text-comment-list.component.css',
   ],
+  standalone: false,
 })
 export class AnnotationTextCommentListComponent implements AfterViewInit {
   @Input() comments?: Comment[] | null;

@@ -54,7 +54,7 @@
 >
   <form style="margin-top: 10px" class="form" [formGroup]="participantForm">
     <div>
-      <span class="p-float-label">
+      <p-floatlabel variant="on">
         <input
           pInputText
           type="email"
@@ -68,7 +68,7 @@
         <label for="session-participants-dialog-email-address">
           {{ 'SESSION.MAINTAIN.PARTICIPANTS.ADD_DIALOG.EMAIL_INPUT_LABEL' | translate }}
         </label>
-      </span>
+      </p-floatlabel>
       <small id="session-name-help" class="field-explanation">
         {{ 'SESSION.MAINTAIN.PARTICIPANTS.ADD_DIALOG.EMAIL_INPUT_EXPLANATION' | translate }}
       </small>

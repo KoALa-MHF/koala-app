@@ -29,6 +29,7 @@ export enum ExportType {
   styleUrls: [
     './sessions-overview-table.component.scss',
   ],
+  standalone: false,
 })
 export class SessionsOverviewTableComponent {
   @Input()

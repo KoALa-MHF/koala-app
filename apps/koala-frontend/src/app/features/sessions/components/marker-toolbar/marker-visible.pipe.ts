@@ -3,6 +3,7 @@ import { Marker } from '../../types/marker.entity';
 
 @Pipe({
   name: 'visibleFilter',
+  standalone: false,
 })
 export class VisibleFilterPipe implements PipeTransform {
   transform(value: Marker[]): any {

@@ -87,7 +87,7 @@
 
     <form [formGroup]="mediaForm" class="form">
       <div>
-        <span class="p-float-label">
+        <p-floatlabel variant="on">
           <input
             id="session-media-url-input"
             formControlName="url"
@@ -100,7 +100,7 @@
             "
           />
           <label for="session-media-url-input">{{ 'SESSION.MAINTAIN.AUDIO.MEDIA_URL_INPUT_LABEL' | translate }}</label>
-        </span>
+        </p-floatlabel>
         <small id="session-name-help" class="field-explanation">
           {{ 'SESSION.MAINTAIN.AUDIO.MEDIA_URL_INPUT_EXPLANATION' | translate }}
         </small>

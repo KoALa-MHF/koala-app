@@ -25,14 +25,18 @@
 .delete-zone-visible {
   visibility: visible;
   opacity: 0.8;
-  transition: margin 0.2s linear, opacity 0.2s linear;
+  transition:
+    margin 0.2s linear,
+    opacity 0.2s linear;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 
 .delete-zone-hidden {
   visibility: hidden;
   opacity: 0;
-  transition: visibility 0.2s linear, opacity 0.2s linear;
+  transition:
+    visibility 0.2s linear,
+    opacity 0.2s linear;
 }
 
 .delete-zone:hover {

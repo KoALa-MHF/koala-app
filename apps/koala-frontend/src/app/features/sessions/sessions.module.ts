@@ -6,29 +6,30 @@ import { ToolbarsService } from './services/toolbars.service';
 
 //primeng modules
 import { InputTextModule } from 'primeng/inputtext';
-import { InputTextareaModule } from 'primeng/inputtextarea';
+import { FloatLabelModule } from 'primeng/floatlabel';
+import { TextareaModule } from 'primeng/textarea';
 import { RadioButtonModule } from 'primeng/radiobutton';
-import { CalendarModule } from 'primeng/calendar';
+import { DatePickerModule } from 'primeng/datepicker';
 import { CheckboxModule } from 'primeng/checkbox';
 import { TableModule } from 'primeng/table';
-import { DropdownModule } from 'primeng/dropdown';
+import { SelectModule } from 'primeng/select';
 import { ColorPickerModule } from 'primeng/colorpicker';
 import { RippleModule } from 'primeng/ripple';
 import { FileUploadModule } from 'primeng/fileupload';
-import { TabViewModule } from 'primeng/tabview';
+import { TabsModule } from 'primeng/tabs';
 import { DialogModule } from 'primeng/dialog';
 import { AccordionModule } from 'primeng/accordion';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { SidebarModule } from 'primeng/sidebar';
+import { PopoverModule } from 'primeng/popover';
+import { DrawerModule } from 'primeng/drawer';
 import { DividerModule } from 'primeng/divider';
 import { ToolbarModule } from 'primeng/toolbar';
 import { InputNumberModule } from 'primeng/inputnumber';
-import { InputSwitchModule } from 'primeng/inputswitch';
+import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { BlockUIModule } from 'primeng/blockui';
 import { ButtonModule } from 'primeng/button';
 
-import { QRCodeModule } from 'angularx-qrcode';
+import { QRCodeComponent } from 'angularx-qrcode';
 
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { MixedCdkDragDropModule } from 'angular-mixed-cdk-drag-drop';
@@ -122,28 +123,29 @@ import { VideoTimelineComponent } from './components/video-timeline/video-timeli
     SharedModule,
     SessionsRoutingModule,
     InputTextModule,
+    FloatLabelModule,
     RadioButtonModule,
-    CalendarModule,
+    DatePickerModule,
     CheckboxModule,
     TableModule,
-    InputTextareaModule,
-    DropdownModule,
+    TextareaModule,
+    SelectModule,
     ColorPickerModule,
     SkeletonModule,
     RippleModule,
     FileUploadModule,
     DragDropModule,
-    TabViewModule,
+    TabsModule,
     DialogModule,
     MixedCdkDragDropModule,
     AccordionModule,
-    OverlayPanelModule,
-    QRCodeModule,
-    SidebarModule,
+    PopoverModule,
+    QRCodeComponent,
+    DrawerModule,
     DividerModule,
     ToolbarModule,
     InputNumberModule,
-    InputSwitchModule,
+    ToggleSwitchModule,
     ConfirmDialogModule,
     MarkersModule,
     BlockUIModule,

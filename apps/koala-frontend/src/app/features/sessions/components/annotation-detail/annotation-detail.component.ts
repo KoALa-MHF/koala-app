@@ -16,6 +16,7 @@ import { Comment } from '../../types/comment.entity';
   styleUrls: [
     './annotation-detail.component.css',
   ],
+  standalone: false,
 })
 export class AnnotationDetailComponent {
   @Input() set annotation(value: DataPoint | null) {

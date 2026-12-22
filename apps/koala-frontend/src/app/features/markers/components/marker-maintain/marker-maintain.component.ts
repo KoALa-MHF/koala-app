@@ -11,6 +11,7 @@ import { ColorPicker } from 'primeng/colorpicker';
   styleUrls: [
     './marker-maintain.component.scss',
   ],
+  standalone: false,
 })
 export class MarkerMaintainComponent {
   @Input() markerDataForm!: FormGroup;
@@ -48,5 +49,8 @@ export class MarkerMaintainComponent {
     color.onModelChange(color.inputBgColor);
   }
 
-  constructor(private readonly markersService: MarkerService, private readonly translateService: TranslateService) {}
+  constructor(
+    private readonly markersService: MarkerService,
+    private readonly translateService: TranslateService
+  ) {}
 }

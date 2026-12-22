@@ -6,6 +6,7 @@ import { Component } from '@angular/core';
   styleUrls: [
     './footer.component.scss',
   ],
+  standalone: false,
 })
 export class FooterComponent {
   constructor() {}

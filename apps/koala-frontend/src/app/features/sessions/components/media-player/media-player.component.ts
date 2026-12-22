@@ -9,6 +9,7 @@ import { MediaControlService, MediaActions, MediaEvent } from '../../services/me
     '../../session-common.scss',
   ],
   providers: [],
+  standalone: false,
 })
 export class MediaPlayerComponent implements OnInit {
   @Input() metadata: MediaMetadata | undefined;

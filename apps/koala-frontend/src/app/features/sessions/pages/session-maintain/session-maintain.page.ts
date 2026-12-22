@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 
@@ -21,9 +21,16 @@ import { datesStartEndValidator } from '../../../../shared/dates.validator';
 import { markerRangeValueValidator } from '../../../../shared/greater-than.validator';
 import { UserSessionService } from '../../services/user-session.service';
 import { TranslateService } from '@ngx-translate/core';
-import { Subscription, debounceTime, distinctUntilChanged, fromEvent, pairwise, startWith } from 'rxjs';
-import { TabView } from 'primeng/tabview';
-import { DomHandler } from 'primeng/dom';
+import { Subscription, distinctUntilChanged, pairwise, startWith } from 'rxjs';
+
+// values of the tabs, used in the class and in the template
+export const SessionMaintainTab = {
+  settings: 'settings',
+  audio: 'audio',
+  marker: 'marker',
+  participants: 'participants',
+} as const;
+export type SessionMaintainTab = (typeof SessionMaintainTab)[keyof typeof SessionMaintainTab];
 
 @Component({
   selector: 'koala-session-maintain',
@@ -32,8 +39,9 @@ import { DomHandler } from 'primeng/dom';
     './session-maintain.page.scss',
     '../../session-common.scss',
   ],
+  standalone: false,
 })
-export class SessionMaintainPage implements OnInit, OnDestroy, AfterViewInit {
+export class SessionMaintainPage implements OnInit, OnDestroy {
   maintainSessionForm: FormGroup;
   maintainMarkerForm: FormGroup;
 
@@ -42,12 +50,10 @@ export class SessionMaintainPage implements OnInit, OnDestroy, AfterViewInit {
   participants: UserSession[] = [];
   markers: Array<Marker> = [];
 
-  activeTabViewIndex = 0;
-
-  @ViewChild(TabView) tabViewRef!: TabView;
+  readonly tabs = SessionMaintainTab;
+  activeTab: SessionMaintainTab = SessionMaintainTab.settings;
 
   markerTypeValueChangeSubscription?: Subscription;
-  windowResizeTabViewUpdateSubscription?: Subscription;
   basicDataChangeSubscription?: Subscription;
   detailsChangeSubscription?: Subscription;
   datesChangeSubscription?: Subscription;
@@ -130,8 +136,8 @@ export class SessionMaintainPage implements OnInit, OnDestroy, AfterViewInit {
           this.onSave('isLiveSession', newValues.isLiveSession);
 
           if (newValues.isLiveSession) {
-            if (this.activeTabViewIndex === 1) {
-              this.activeTabViewIndex = 0;
+            if (this.activeTab === SessionMaintainTab.audio) {
+              this.activeTab = SessionMaintainTab.settings;
             }
             this.onDeleteMedia();
           }
@@ -298,83 +304,10 @@ export class SessionMaintainPage implements OnInit, OnDestroy, AfterViewInit {
 
   ngOnDestroy(): void {
     this.markerTypeValueChangeSubscription?.unsubscribe();
-    this.windowResizeTabViewUpdateSubscription?.unsubscribe();
     this.basicDataChangeSubscription?.unsubscribe();
     this.detailsChangeSubscription?.unsubscribe();
     this.datesChangeSubscription?.unsubscribe();
     this.mediaChangeSubscription?.unsubscribe();
-  }
-
-  ngAfterViewInit() {
-    this.applyFixesForTabViewScrollButtonVisibilty();
-  }
-
-  /**
-   * This fix is to show the scroll button for tab view, see:
-   *
-   * https://github.com/primefaces/primeng/issues/11684#issuecomment-1511075837
-   *
-   * There is still an open bug:
-   *
-   * https://github.com/primefaces/primeng/issues/10674
-   *
-   * Should be fixed with pull request:
-   * https://github.com/primefaces/primeng/pull/12913
-   *
-   * Once fixed, all those methods can be removed.
-   */
-  private applyFixesForTabViewScrollButtonVisibilty() {
-    this.patchTabViewUpdateButtonState();
-    this.calculateTabViewScrollButtonVisibility();
-    this.subscribeToWindowResizeEvent();
-  }
-
-  /**
-   * Subscribe to window resize Event in order to fix tab view scroll button visbility.
-   * See @see applyFixesForTabViewScrollButtonVisibilty for more information on this bug.
-   */
-  private subscribeToWindowResizeEvent(): void {
-    this.windowResizeTabViewUpdateSubscription = fromEvent(window, 'resize')
-      .pipe(debounceTime(500))
-      .subscribe(() => this.calculateTabViewScrollButtonVisibility());
-  }
-
-  /**
-   * Patchting the orginal tab view updateButtonState function, as the scrollLeft sometimes can be float
-   * and so the calculation is wrong leading into showing the buttons.
-   *
-   * See @see applyFixesForTabViewScrollButtonVisibilty for more information on this bug.
-   */
-  private patchTabViewUpdateButtonState() {
-    this.tabViewRef.updateButtonState = function () {
-      const content = (this.content as ElementRef).nativeElement;
-      const { scrollLeft, scrollWidth } = content;
-      const width = DomHandler.getWidth(content);
-
-      this.backwardIsDisabled = scrollLeft === 0;
-      this.forwardIsDisabled = Math.round(scrollLeft) >= scrollWidth - width;
-    };
-  }
-
-  /**
-   * This fix is to recalculate and show the scroll button for tab view if needed.
-   *
-   * See @see applyFixesForTabViewScrollButtonVisibilty for more information on this bug.
-   */
-  private calculateTabViewScrollButtonVisibility() {
-    const prevBackwardIsDisabled = this.tabViewRef.backwardIsDisabled;
-    const prevForwardIsDisabled = this.tabViewRef.forwardIsDisabled;
-
-    this.tabViewRef.updateButtonState();
-    this.tabViewRef.updateScrollBar(this.activeTabViewIndex);
-    this.tabViewRef.updateInkBar();
-
-    if (
-      this.tabViewRef.forwardIsDisabled !== prevForwardIsDisabled ||
-      this.tabViewRef.backwardIsDisabled !== prevBackwardIsDisabled
-    ) {
-      this.tabViewRef.cd.detectChanges();
-    }
   }
 
   /*--------------------------
@@ -462,9 +395,8 @@ export class SessionMaintainPage implements OnInit, OnDestroy, AfterViewInit {
   Session Marker Handling
   ----------------------------*/
   private refreshSessionMarkers(markerIds: number[]) {
-    this.markerService.getAll(markerIds).subscribe((result) => {
+    this.markerService.getAll(markerIds).subscribe((markers) => {
       //take read markers and put them in sorting order from toolbar
-      const markers = result.data?.markers;
 
       if (markers) {
         //clear existing markers, because the complete set has been loaded newly

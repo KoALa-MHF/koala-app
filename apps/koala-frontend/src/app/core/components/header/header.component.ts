@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { OverlayPanel } from 'primeng/overlaypanel';
+import { Popover } from 'primeng/popover';
 import { Subscription, filter, map, merge } from 'rxjs';
 import { AuthService } from '../../../features/auth/services/auth.service';
 import { environment } from '../../../../environments/environment';
@@ -22,6 +22,7 @@ export enum LANGUAGE_CODE {
   styleUrls: [
     './header.component.scss',
   ],
+  standalone: false,
 })
 export class HeaderComponent implements OnInit, OnDestroy {
   @Output() languageChange = new EventEmitter<LANGUAGE_CODE>();
@@ -32,8 +33,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   loginOptions!: MenuItem[];
 
-  @ViewChild('languageSelector', { static: true }) languageSelector!: OverlayPanel;
-  @ViewChild('accountMenu', { static: true }) accountMenu!: OverlayPanel;
+  @ViewChild('languageSelector', { static: true }) languageSelector!: Popover;
+  @ViewChild('accountMenu', { static: true }) accountMenu!: Popover;
 
   isOnAnySessionPage = false;
   isOnSessionPage = false;

@@ -15,10 +15,13 @@ import { MarkerService } from '../../../markers/services/marker.service';
 import { ConfirmationService } from 'primeng/api';
 import { TranslateService } from '@ngx-translate/core';
 import * as d3 from 'd3';
+// d3-transition adds transition() to d3 selections as a side effect. d3 is marked as free of side
+// effects since 7.9.1, so without this import the bundler drops it and svg.transition() fails.
+import 'd3-transition';
 import { AnnotationAudioComment } from '../annotation-audio-comment/annotation-audio-comment.component';
 import { AnnotationDetailComponent } from '../annotation-detail/annotation-detail.component';
 import { CreateAnnotationTextComment } from '../annotation-text-comment-list/annotation-text-comment-list.component';
-import { OverlayPanel } from 'primeng/overlaypanel';
+import { Popover } from 'primeng/popover';
 import { AnnotationService } from '../../services/annotation.service';
 import { Subscription } from 'rxjs';
 
@@ -48,6 +51,7 @@ export interface DataPoint {
     './annotation.component.scss',
     '../../session-common.scss',
   ],
+  standalone: false,
 })
 export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy {
   @Input() annotationData?: Map<number, Array<DataPoint>> = new Map<number, Array<DataPoint>>();
@@ -96,7 +100,7 @@ export class AnnotationComponent implements AfterViewInit, OnChanges, OnDestroy 
   private layoutHeight = 0;
   d3tooltip: any;
 
-  @ViewChild('annotationDetailOverlay') annotationDetailOverlay?: OverlayPanel;
+  @ViewChild('annotationDetailOverlay') annotationDetailOverlay?: Popover;
   annotationDetailOverlayStyle = { top: '0px', left: '0px' };
   selectedDataPoint: DataPoint | null = null;
   private annotationSelectedSubscription: Subscription | undefined;

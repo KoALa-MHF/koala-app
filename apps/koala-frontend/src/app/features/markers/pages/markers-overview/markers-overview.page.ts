@@ -18,13 +18,17 @@ import { markerRangeValueValidator } from '../../../../shared/greater-than.valid
   styleUrls: [
     './markers-overview.page.css',
   ],
+  standalone: false,
 })
 export class MarkersOverviewPage implements OnInit {
   markers: Marker[] = [];
 
   maintainMarkerForm;
 
-  constructor(private readonly markerService: MarkerService, private readonly formBuilder: FormBuilder) {
+  constructor(
+    private readonly markerService: MarkerService,
+    private readonly formBuilder: FormBuilder
+  ) {
     this.maintainMarkerForm = this.formBuilder.group(
       {
         type: new FormControl<MarkerType | null>(null, [
@@ -58,7 +62,6 @@ export class MarkersOverviewPage implements OnInit {
     this.markerService
       .getAll()
       .pipe(
-        map((response) => response.data.markers),
         map((markers) =>
           markers.map((marker: MarkerGraphQL) => {
             return { ...marker, visible: true } as Marker;

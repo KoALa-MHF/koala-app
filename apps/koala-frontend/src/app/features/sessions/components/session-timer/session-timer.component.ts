@@ -7,6 +7,7 @@ import { PlayMode } from '../../../../graphql/generated/graphql';
   styleUrls: [
     './session-timer.component.scss',
   ],
+  standalone: false,
 })
 export class SessionTimerComponent {
   @Input() playMode: PlayMode = PlayMode.Paused;

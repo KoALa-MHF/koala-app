@@ -32,6 +32,7 @@ import { BlockNavigationIfUnsavedChanges } from '../../guards/session-unsaved-ch
   styleUrls: [
     './session.page.scss',
   ],
+  standalone: false,
 })
 export class SessionPage implements OnInit, OnDestroy, BlockNavigationIfUnsavedChanges {
   @ViewChild('sessionVideo', { static: true }) sessionVideo!: ElementRef<HTMLMediaElement>;
@@ -254,9 +255,7 @@ export class SessionPage implements OnInit, OnDestroy, BlockNavigationIfUnsavedC
     });
   }
 
-  @HostListener('window:beforeunload', [
-    '$event',
-  ])
+  @HostListener('window:beforeunload')
   beforeUnloadHander() {
     return !this.hasUnsavedChanges();
   }
@@ -405,8 +404,7 @@ export class SessionPage implements OnInit, OnDestroy, BlockNavigationIfUnsavedC
       const toolbar = toolbars[0];
       const toolbarMarkers = toolbar?.markers || [];
       const markerIds: Array<number> = toolbarMarkers.map((marker) => parseInt(marker.markerId));
-      this.markerService.getAll(markerIds).subscribe((result) => {
-        const markers = result.data?.markers;
+      this.markerService.getAll(markerIds).subscribe((markers) => {
         toolbarMarkers.forEach((toolbarMarker) => {
           const marker = markers.find((t) => t.id == parseInt(toolbarMarker.markerId));
           if (marker) {
@@ -455,6 +453,10 @@ export class SessionPage implements OnInit, OnDestroy, BlockNavigationIfUnsavedC
   private getCurrentTimeMs(): number {
     const focusSession = this.sessionService.getFocusSession();
     if (focusSession?.isVideoSession && !focusSession.isSessionOwner && !focusSession.enablePlayer) {
+      return Math.floor(this.currentAudioTime * 1000);
+    }
+    // the session can be updated before its media is loaded, then there is no player to ask yet
+    if (focusSession?.isAudioSession && !this.mediaControlService.hasWave()) {
       return Math.floor(this.currentAudioTime * 1000);
     }
     return this.sessionControlService.getCurrentTime();

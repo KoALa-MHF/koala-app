@@ -8,11 +8,11 @@ import { DividerModule } from 'primeng/divider';
 import { MenuModule } from 'primeng/menu';
 import { SharedModule } from '../shared/shared.module';
 import { ImageModule } from 'primeng/image';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
+import { PopoverModule } from 'primeng/popover';
 import { PanelModule } from 'primeng/panel';
 import { ToggleButtonModule } from 'primeng/togglebutton';
 import { SplitButtonModule } from 'primeng/splitbutton';
-import { SidebarModule } from 'primeng/sidebar';
+import { DrawerModule } from 'primeng/drawer';
 import { AboutPage } from './pages/about/about.page';
 import { ImprintPage } from './pages/imprint/imprint.page';
 import { CoreRoutingModule } from './core-routing.module';
@@ -31,10 +31,10 @@ import { CoreRoutingModule } from './core-routing.module';
     MenuModule,
     SharedModule,
     ImageModule,
-    OverlayPanelModule,
+    PopoverModule,
     PanelModule,
     ToggleButtonModule,
-    SidebarModule,
+    DrawerModule,
     CoreRoutingModule,
     SplitButtonModule,
   ],

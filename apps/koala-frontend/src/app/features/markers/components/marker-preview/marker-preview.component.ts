@@ -7,6 +7,7 @@ import { Marker } from '../../../sessions/types/marker.entity';
   styleUrls: [
     './marker-preview.component.scss',
   ],
+  standalone: false,
 })
 export class MarkerPreviewComponent {
   @Input() marker!: Marker;

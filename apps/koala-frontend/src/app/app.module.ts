@@ -1,14 +1,13 @@
-import { NgModule } from '@angular/core';
+import { inject, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppComponent } from './app.component';
-import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { HttpClient, HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { WebSocketLink } from '@apollo/client/link/ws';
 
-import { ApolloModule, APOLLO_OPTIONS } from 'apollo-angular';
+import { provideApollo } from 'apollo-angular';
 import { HttpLink } from 'apollo-angular/http';
-import { InMemoryCache, split } from '@apollo/client/core';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { ApolloLink, InMemoryCache } from '@apollo/client';
 
 import { AppRoutingModule } from './app-routing.module';
 import { CoreModule } from './core/core.module';
@@ -31,6 +30,8 @@ import { getMainDefinition } from '@apollo/client/utilities';
 import { OperationDefinitionNode } from 'graphql';
 import { APP_BASE_HREF, registerLocaleData } from '@angular/common';
 import { AccessTokenService } from './features/auth/services/access-token.service';
+import { providePrimeNG } from 'primeng/config';
+import { KoalaPreset } from './koala-theme';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, 'assets/i18n/');
@@ -43,12 +44,9 @@ export function HttpLoaderFactory(http: HttpClient) {
   ],
   imports: [
     BrowserModule,
-    HttpClientModule,
-    ApolloModule,
     CoreModule,
     SharedModule,
     AuthModule,
-    BrowserAnimationsModule,
     AppRoutingModule,
     TranslateModule.forRoot({
       loader: {
@@ -67,51 +65,60 @@ export function HttpLoaderFactory(http: HttpClient) {
       { provide: APP_BASE_HREF, useValue: '/app/' },
     ],
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
-    {
-      provide: APOLLO_OPTIONS,
-      useFactory(httpLink: HttpLink, accessTokenService: AccessTokenService) {
-        // Create a WebSocket link:
-        const ws = new WebSocketLink({
-          uri: environment.wsBaseUrl + '/graphql',
-          options: {
-            reconnect: true,
-            connectionParams: () => {
-              return {
-                headers: {
-                  Authorization: `Bearer ${accessTokenService.getAccessToken()}`,
-                },
-              };
-            },
+    provideApollo(() => {
+      const httpLink = inject(HttpLink);
+      const accessTokenService = inject(AccessTokenService);
+
+      // Create a WebSocket link:
+      const ws = new WebSocketLink({
+        uri: environment.wsBaseUrl + '/graphql',
+        options: {
+          reconnect: true,
+          connectionParams: () => {
+            return {
+              headers: {
+                Authorization: `Bearer ${accessTokenService.getAccessToken()}`,
+              },
+            };
           },
-        });
+        },
+      });
 
-        const uri: string = environment.graphqlBaseUrl + '/graphql';
-        const http = httpLink.create({
-          uri: uri,
-        });
+      const uri: string = environment.graphqlBaseUrl + '/graphql';
+      const http = httpLink.create({
+        uri: uri,
+      });
 
-        const link = split(
-          // split based on operation type
-          ({ query }) => {
-            const { kind, operation } = getMainDefinition(query) as OperationDefinitionNode;
-            return kind === 'OperationDefinition' && operation === 'subscription';
-          },
-          ws,
-          http
-        );
+      const link = ApolloLink.split(
+        // split based on operation type
+        ({ query }) => {
+          const { kind, operation } = getMainDefinition(query) as OperationDefinitionNode;
+          return kind === 'OperationDefinition' && operation === 'subscription';
+        },
+        ws,
+        http
+      );
 
-        return {
-          cache: new InMemoryCache(),
-          link: link,
-        };
-      },
-      deps: [
-        HttpLink,
-        AccessTokenService,
-      ],
-    },
+      return {
+        cache: new InMemoryCache(),
+        link: link,
+      };
+    }),
     MessageService,
     ConfirmationService,
+    provideHttpClient(withInterceptorsFromDi()),
+    providePrimeNG({
+      ripple: true,
+      theme: {
+        preset: KoalaPreset,
+        options: {
+          // the app has no dark mode
+          darkModeSelector: 'none',
+          // put the PrimeNG styles into a CSS layer, so that the styles of the app override them
+          cssLayer: { name: 'primeng' },
+        },
+      },
+    }),
   ],
   bootstrap: [
     AppComponent,

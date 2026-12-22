@@ -83,14 +83,14 @@ const config = {
       '@easyops-cn/docusaurus-search-local',
       /** @type {import("@easyops-cn/docusaurus-search-local").PluginOptions} */
       // @ts-ignore
-      ({
+      {
         hashed: true,
         language: [
           'en',
         ],
         highlightSearchTermsOnTargetPage: true,
         explicitSearchResultPath: true,
-      }),
+      },
     ],
   ],
 

@@ -6,5 +6,6 @@ import { Component } from '@angular/core';
   styleUrls: [
     './about.page.scss',
   ],
+  standalone: false,
 })
 export class AboutPage {}

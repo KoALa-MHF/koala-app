@@ -1,17 +1,23 @@
-<p-accordion [activeIndex]="0">
-  <p-accordionTab header="Sessionbeschreibung">
-    <div [innerText]="session?.description"></div>
-  </p-accordionTab>
-  <p-accordionTab header="Markerbeschreibung">
-    <div class="marker-description-container">
-      <div *ngFor="let marker of markers">
-        <div class="marker-name">{{marker.name}}</div>
-        <div class="marker-btn-visualization">
-          <koala-marker-button [marker]="marker" [enabled]="true"></koala-marker-button>
-        </div>
+<p-accordion value="description">
+  <p-accordion-panel value="description">
+    <p-accordion-header>Sessionbeschreibung</p-accordion-header>
+    <p-accordion-content>
+      <div [innerText]="session?.description"></div>
+    </p-accordion-content>
+  </p-accordion-panel>
+  <p-accordion-panel value="markers">
+    <p-accordion-header>Markerbeschreibung</p-accordion-header>
+    <p-accordion-content>
+      <div class="marker-description-container">
+        <div *ngFor="let marker of markers">
+          <div class="marker-name">{{marker.name}}</div>
+          <div class="marker-btn-visualization">
+            <koala-marker-button [marker]="marker" [enabled]="true"></koala-marker-button>
+          </div>
 
-        <div class="marker-description">{{marker.description}}</div>
+          <div class="marker-description">{{marker.description}}</div>
+        </div>
       </div>
-    </div>
-  </p-accordionTab>
+    </p-accordion-content>
+  </p-accordion-panel>
 </p-accordion>

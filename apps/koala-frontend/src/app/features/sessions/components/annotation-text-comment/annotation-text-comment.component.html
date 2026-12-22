@@ -3,12 +3,12 @@
     *ngIf="displayMode === DisplayMode.EDIT"
     rows="3"
     class="full-width"
-    pInputTextarea
+    pTextarea
     [value]="comment.text"
     (change)="onChange($event)"
   ></textarea>
   <div *ngIf="displayMode === DisplayMode.DISPLAY" class="comment-info">
-    {{ comment.createdAt | date : 'short' }}
+    {{ comment.createdAt | date: 'short' }}
   </div>
   <div *ngIf="displayMode === DisplayMode.DISPLAY" class="comment" [class.own]="comment.owner?.id === userId">
     <span>{{ comment.text }}</span>

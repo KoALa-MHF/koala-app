@@ -9,6 +9,7 @@ import { Marker } from '../../types/marker.entity';
     './session-marker-library.component.scss',
     '../../session-common.scss',
   ],
+  standalone: false,
 })
 export class SessionMarkerLibraryComponent implements OnInit {
   @Output() markerAdd = new EventEmitter<Marker[]>();
@@ -34,8 +35,8 @@ export class SessionMarkerLibraryComponent implements OnInit {
   }
 
   private loadAllMarker() {
-    this.markerService.getAll().subscribe((result) => {
-      this.markers = result.data.markers.map((marker) => {
+    this.markerService.getAll().subscribe((markers) => {
+      this.markers = markers.map((marker) => {
         return { ...marker, visible: true };
       });
     });

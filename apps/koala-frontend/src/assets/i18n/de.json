@@ -262,6 +262,7 @@
         "REJECT_LABEL": "Nein"
       },
       "DETAIL_OVERLAY": {
+        "CLOSE": "Schließen",
         "SAVE_BTN": "Speichern",
         "CANCEL_BTN": "Verwerfen",
         "EDIT_BTN": "Editieren",

@@ -7,6 +7,7 @@ import { MediaActions, MediaEvent } from '../../services/media-control.service';
   styleUrls: [
     './volume-control.component.scss',
   ],
+  standalone: false,
 })
 export class VolumeControlComponent {
   @Output() mediaEvent: EventEmitter<MediaEvent> = new EventEmitter<MediaEvent>();

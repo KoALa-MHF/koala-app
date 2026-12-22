@@ -10,6 +10,7 @@ import { filter } from 'rxjs';
   styleUrls: [
     './marker-button.component.scss',
   ],
+  standalone: false,
 })
 export class MarkerButtonComponent implements OnInit {
   MarkerType = MarkerType;

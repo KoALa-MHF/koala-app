@@ -6,5 +6,6 @@ import { Component } from '@angular/core';
   styleUrls: [
     './session-not-found.page.css',
   ],
+  standalone: false,
 })
 export class SessionNotFoundPage {}

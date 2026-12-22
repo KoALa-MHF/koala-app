@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`User Sessions (e2e) Create User Session Authenticated owner of session can create a user session 1`] = `
 {

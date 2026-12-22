@@ -7,3 +7,11 @@
   display: block;
   white-space: nowrap;
 }
+
+/* close button of the annotation detail popover (the popover has no own close icon) */
+.annotation-detail-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 1;
+}
