@@ -1,4 +1,4 @@
-import { ValidateInResponseTo } from '@node-saml/passport-saml';
+import { SignatureAlgorithm, ValidateInResponseTo } from '@node-saml/passport-saml';
 import { Type } from 'class-transformer';
 import { IsBoolean, IsNumber, IsOptional, IsString, IsUrl, ValidateNested } from 'class-validator';
 
@@ -59,6 +59,9 @@ export class SamlConfig {
   @IsString()
   public readonly validateInResponseTo: ValidateInResponseTo = ValidateInResponseTo.never;
 
+  @IsBoolean()
+  public readonly rejectReplayedAssertions: boolean = true;
+
   @IsString()
   public readonly redirectFrontendUrl: string;
 
@@ -91,7 +94,7 @@ export class SamlConfig {
 
   @IsString()
   @IsOptional()
-  public readonly signatureAlgorithm: string;
+  public readonly signatureAlgorithm: SignatureAlgorithm;
 
   @IsNumber()
   @IsOptional()
