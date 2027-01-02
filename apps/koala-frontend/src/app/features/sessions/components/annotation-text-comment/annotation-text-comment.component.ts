@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { DisplayMode } from '../../types/display-mode.enum';
 import { Comment } from '../../types/comment.entity';
 import { AuthService } from '../../../auth/services/auth.service';
-import { ConfirmationService } from 'primeng/api';
+import { ConfirmationService } from '@openng/optimus-ui/api';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({

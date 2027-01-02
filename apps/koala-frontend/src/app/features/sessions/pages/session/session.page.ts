@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ApplicationRef, HostListener, ViewChild, 
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute } from '@angular/router';
 import { MarkerService } from '../../../markers/services/marker.service';
-import { MessageService } from 'primeng/api';
+import { MessageService } from '@openng/optimus-ui/api';
 import { MediaControlService, MediaEvent, MediaActions } from '../../services/media-control.service';
 import { SessionsService } from '../../services/sessions.service';
 import { AnnotationService } from '../../services/annotation.service';
@@ -19,7 +19,7 @@ import { ToolbarsService } from '../../services/toolbars.service';
 import { NavigationService } from '../../services/navigation.service';
 import { UserSession } from '../../types/user-session.entity';
 import { SessionControlService } from '../../services/session-control.service';
-import { CheckboxChangeEvent } from 'primeng/checkbox';
+import { CheckboxChangeEvent } from '@openng/optimus-ui/checkbox';
 import { AnnotationAudioComment } from '../../components/annotation-audio-comment/annotation-audio-comment.component';
 import { MediaService } from '../../services/media.service';
 import { Comment } from '../../types/comment.entity';

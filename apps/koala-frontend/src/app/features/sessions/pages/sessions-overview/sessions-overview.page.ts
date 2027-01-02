@@ -6,7 +6,7 @@ import { SessionsService } from '../../services/sessions.service';
 import { Subscription } from 'rxjs';
 import { UserSessionService } from '../../services/user-session.service';
 import { saveAs } from 'file-saver';
-import { ConfirmationService, MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
 import { TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../../auth/services/auth.service';
 import { Role, SessionStatus } from '../../../../graphql/generated/graphql';

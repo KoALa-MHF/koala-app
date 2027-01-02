@@ -3,7 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { MarkerType } from '../../../../graphql/generated/graphql';
 import { TranslateService } from '@ngx-translate/core';
 import { MarkerService } from '../../services/marker.service';
-import { ColorPicker } from 'primeng/colorpicker';
+import { ColorPicker } from '@openng/optimus-ui/colorpicker';
 
 @Component({
   selector: 'koala-marker-maintain',

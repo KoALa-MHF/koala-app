@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Media } from '../../../../graphql/generated/graphql';
 import { MediaService, MediaUploadState } from '../../services/media.service';
 import { FormGroup } from '@angular/forms';
-import { ConfirmationService } from 'primeng/api';
+import { ConfirmationService } from '@openng/optimus-ui/api';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({

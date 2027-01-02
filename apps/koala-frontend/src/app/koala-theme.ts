@@ -1,5 +1,5 @@
-import { definePreset } from '@primeuix/themes';
-import Material from '@primeuix/themes/material';
+import { definePreset } from '@openng/optimus-ui-themes';
+import Material from '@openng/optimus-ui-themes/material';
 
 // Material preset with the indigo palette of the former mdc-light-indigo theme,
 // so that the primary color of the app stays the same.
